@@ -1,332 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ivie &amp; John · #GreatGrace</title>
-<meta name="claude:search" content="A wedding website for Ivie Grace Alao and John Great Aigbodion, February 2027 in Lagos. Guests see the weekend's events, venues, colours of the day and photos, then RSVP through a short form. Dark plum and gold, opening on a looping video of the proposal.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#92947d">
+<meta name="description" content="Celebrate the wedding of Ivie Grace Alao and John Great Aigbodion, 26–27 February 2027 in Lagos. #GreatGrace27">
+<title>John Great & Ivie Grace — GreatGrace’27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1f1b25;--deep:#16121a;--plum:#2b1724;--gold:#f2b649;--gold2:#e9c98a;--rose:#c9a3a6;--mauve:#a8777c;--ivory:#fbf3e4;--ink:#efe6d8;--mute:#b8a9ae;--line:rgba(242,182,73,.28)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
-h1,h2,h3,.cz{font-family:Cinzel,"Times New Roman",serif;font-weight:400;color:var(--gold);margin:0}
-h2{font-size:clamp(32px,5vw,48px);line-height:1.08;text-align:center}
-p{margin:0 0 .8em}
-img{display:block;max-width:100%}
-button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.sec{padding:96px 0;position:relative;overflow-x:clip}
-.kick{font-family:Cinzel,serif;font-size:14px;letter-spacing:.18em;color:var(--gold2);text-align:center;margin-bottom:14px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:root{--olive:#92947d;--olive-dark:#747761;--ivory:#f5f1e8;--paper:#ebe5d8;--ink:#29291f;--muted:#6c6b5e;--gold:#c3a879;--mauve:#a7838b;--plum:#49313f;--white:#fffdf8;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--nav-h:66px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}img,video{display:block;max-width:100%}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.serif{font-family:var(--serif);font-weight:400}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:600}.section{padding:112px 24px}.inner{width:min(1120px,100%);margin:auto}.center{text-align:center}.section-kicker{color:var(--olive-dark);margin:0 0 14px}.section-title{font:400 clamp(38px,5vw,62px)/1.12 var(--serif);margin:0;letter-spacing:-.035em}.section-intro{max-width:590px;margin:20px auto 0;color:var(--muted)}.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 25px;border:1px solid var(--ink);background:var(--ink);color:var(--white);text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.button:hover{background:transparent;color:var(--ink)}.button.light{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}.button.light:hover{background:transparent;color:var(--ivory)}.button.outline{background:transparent;color:var(--ink)}.button.outline:hover{background:var(--ink);color:var(--white)}
+/* Navigation */
+.site-nav{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 32px));height:54px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:rgba(255,253,248,.94);border:1px solid rgba(41,41,31,.08);border-radius:50px;box-shadow:0 8px 32px rgba(31,31,25,.09);backdrop-filter:blur(16px)}.brand{font:500 18px var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--mauve)}.nav-links{display:flex;align-items:center;gap:clamp(12px,2vw,25px)}.nav-links a{font-size:10px;text-decoration:none;color:#555449;white-space:nowrap}.nav-links a:hover{color:var(--mauve)}.nav-links .nav-rsvp{padding:9px 16px;border-radius:30px;background:var(--olive);color:white;letter-spacing:.12em;text-transform:uppercase}.menu-toggle{display:none;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
+/* Hero */
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;background:#666b57;color:white;text-align:center}.hero-media,.hero-shade{position:absolute;inset:0}.hero-media video{width:100%;height:100%;object-fit:cover;object-position:center 42%}.hero-shade{background:linear-gradient(180deg,rgba(20,24,18,.17) 0%,rgba(20,24,18,.12) 36%,rgba(20,24,18,.62) 100%)}.hero-content{position:relative;z-index:2;width:min(900px,calc(100% - 36px));padding:130px 0 78px}.hero-overline{margin:0 0 24px;letter-spacing:.3em}.hero h1{font:400 clamp(52px,9vw,112px)/1.02 var(--serif);letter-spacing:-.045em;margin:0;text-shadow:0 2px 30px #0005}.hero h1 span{display:block;font-style:italic;font-size:.57em;line-height:1.35;color:#f3e8d4}.hero-date{margin:24px 0 0;font-size:11px;letter-spacing:.32em;text-transform:uppercase}.countdown{display:flex;justify-content:center;gap:clamp(18px,4vw,46px);margin:34px 0 0}.countdown div{min-width:48px}.countdown strong{display:block;font:400 clamp(26px,4vw,38px)/1.1 var(--serif)}.countdown span{display:block;margin-top:5px;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#f4ead9}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#fff9}.scroll-cue:after{content:"";display:block;width:1px;height:30px;background:#fff9;margin:9px auto 0}
+/* Story */
+.story{background:var(--ivory)}.story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,8vw,110px);align-items:center;margin-top:66px}.story-photo{position:relative;max-width:490px}.story-photo:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold)}.story-photo img{position:relative;width:100%;height:570px;object-fit:cover;object-position:center}.story-copy{max-width:460px}.story-copy .serif{font-size:clamp(29px,3.5vw,43px);line-height:1.2;margin:0 0 22px}.story-copy p{color:var(--muted)}.story-verse{margin-top:32px;padding-left:18px;border-left:2px solid var(--gold);font:italic 21px var(--serif);color:var(--plum)}.story-verse small{display:block;margin-top:8px;font:600 9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--olive-dark)}
+/* Intro band */
+.band{background:var(--olive);color:white;padding:64px 24px;text-align:center}.band p{font:italic clamp(25px,3.5vw,40px)/1.35 var(--serif);max-width:850px;margin:auto}.band small{display:block;margin-top:17px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#f2eddf}
+/* Schedule */
+.schedule{background:var(--paper)}.timeline{max-width:820px;margin:64px auto 0;position:relative}.timeline:before{content:"";position:absolute;left:9px;top:8px;bottom:12px;width:1px;background:#b5ad9c}.event{position:relative;padding:0 0 52px 52px}.event:last-child{padding-bottom:0}.event:before{content:"";position:absolute;left:3px;top:7px;width:12px;height:12px;border:2px solid var(--olive-dark);border-radius:50%;background:var(--paper)}.event-date{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--olive-dark);margin:0 0 9px}.event h3{font:400 clamp(27px,3vw,36px)/1.2 var(--serif);margin:0 0 8px}.event-time{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}.event-meta{display:flex;flex-wrap:wrap;gap:9px 18px;color:var(--muted);font-size:13px;margin-bottom:12px}.event p{max-width:650px;color:#5d5b50;margin:0 0 15px}.event-links{display:flex;flex-wrap:wrap;gap:18px}.event-links a{font-size:9px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #b7ad9a;padding-bottom:3px}.event-links a:hover{border-color:var(--ink)}.swatches{display:flex;align-items:center;gap:8px;margin-top:17px;flex-wrap:wrap}.swatches small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:5px}.swatch{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}.swatch i{width:15px;height:15px;border-radius:50%;border:1px solid #0001}
+/* Gallery */
+.gallery{background:var(--olive);color:white;padding-left:0;padding-right:0}.gallery .section-kicker{color:#e9dfca}.gallery .section-title{color:white}.gallery-head{padding:0 24px}.gallery-track{display:flex;gap:18px;overflow-x:auto;padding:54px max(24px,calc((100vw - 1120px)/2)) 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#e3d8c1 transparent}.gallery-track figure{flex:0 0 auto;height:clamp(280px,48vw,510px);margin:0;scroll-snap-align:center}.gallery-track img{height:100%;width:auto;max-width:80vw;object-fit:cover}.gallery-controls{display:flex;justify-content:center;gap:12px;margin-top:20px}.gallery-controls button{width:42px;height:42px;border:1px solid #fff9;border-radius:50%;background:transparent;color:white;font-size:20px;cursor:pointer}.gallery-controls button:hover{background:white;color:var(--olive)}
+/* RSVP */
+.rsvp{background:var(--ivory)}.rsvp-card{max-width:720px;margin:54px auto 0;padding:clamp(25px,5vw,55px);background:var(--white);border:1px solid #e3ddcf;box-shadow:0 18px 50px #403b2b0b}.rsvp-form{display:grid;gap:22px}.field label,.field legend{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--olive-dark);margin-bottom:9px}.field input[type=text],.field textarea{width:100%;border:1px solid #d9d2c4;background:#fffefa;padding:13px 14px;color:var(--ink);border-radius:0;min-height:48px}.field textarea{resize:vertical}.choices{display:flex;flex-wrap:wrap;gap:10px}.choices label{display:inline-flex;align-items:center;gap:8px;border:1px solid #ddd5c6;padding:10px 14px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}.choices input{accent-color:var(--olive-dark)}.choices label:has(input:checked){border-color:var(--olive-dark);background:#92947d14}.form-note{text-align:center;color:var(--muted);font-size:12px}.form-error{color:#a13c3c;min-height:1.4em;text-align:center}.thanks{padding:28px;text-align:center;border:1px solid var(--gold)}.thanks h3{font:400 34px var(--serif)}.contact-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:12px}.contact-row a{text-decoration:none;border-bottom:1px solid #c9c1b1}
+/* FAQ / footer */
+.faq{background:#e9e3d7}.faq-list{max-width:760px;margin:48px auto 0}.faq-list details{border-bottom:1px solid #cfc7b8}.faq-list summary{position:relative;list-style:none;cursor:pointer;padding:20px 35px 20px 0;font:400 19px var(--serif)}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";position:absolute;right:5px;top:15px;font:300 24px var(--sans);color:var(--olive-dark)}.faq-list details[open] summary:after{content:"−"}.faq-list details p{max-width:650px;color:var(--muted);padding:0 0 18px;margin:0}.closing{background:var(--plum);color:var(--ivory);text-align:center;padding:90px 24px 70px}.closing h2{font:400 clamp(43px,7vw,78px)/1.05 var(--serif);margin:0}.closing h2 span{color:#d5b98d;font-style:italic}.closing .tag{margin:20px 0 0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#d5b98d}.closing .foot-date{margin:32px 0 0;color:#d4c8c5;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:760px){:root{--nav-h:58px}.site-nav{top:10px;height:50px;padding:0 17px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:58px;left:0;right:0;padding:18px;background:rgba(255,253,248,.98);border-radius:18px;box-shadow:0 12px 30px #0002;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 8px;font-size:12px}.nav-links .nav-rsvp{text-align:center;margin-top:8px}.hero-content{padding-top:120px}.hero h1{font-size:clamp(48px,13vw,76px)}.section{padding:82px 22px}.story-grid{grid-template-columns:1fr;gap:44px;margin-top:44px}.story-photo{max-width:420px;margin:0 auto}.story-photo img{height:440px}.story-copy{max-width:600px;margin:auto}.timeline{margin-top:46px}.event{padding-left:38px;padding-bottom:42px}.band{padding:52px 24px}.gallery-track{padding-top:40px}.gallery-track figure{height:350px}.rsvp-card{margin-top:38px}.closing{padding:72px 20px 55px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-<style>
-nav{position:sticky;top:0;z-index:20;background:rgba(22,18,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
-.mono{font-family:Cinzel,serif;color:var(--gold);font-size:22px;letter-spacing:.06em;background:none;border:0;cursor:pointer;padding:6px 0}
-.mono small{font-size:13px;color:var(--gold2);letter-spacing:.12em;margin-left:8px}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links button{background:none;border:0;color:var(--ink);font-family:Cinzel,serif;font-size:14px;letter-spacing:.08em;padding:12px 10px;cursor:pointer;white-space:nowrap;min-height:44px}
-.links button:hover{color:var(--gold)}
-.links .cta{border:1px solid var(--gold);color:var(--gold);border-radius:40px;padding:8px 16px;margin-left:6px}
-@media(max-width:720px){.links button:not(.cta){display:none}.mono small{display:none}}
-</style>
-<nav><div class="wrap">
-<button class="mono" data-go="top" aria-label="Back to top">G&nbsp;&amp;&nbsp;G<small>#GreatGrace</small></button>
-<div class="links">
-<button data-go="story">Our story</button><button data-go="weekend">The day</button><button data-go="gallery">Gallery</button><button data-go="gifts">Gifts</button><button data-go="faq">Questions</button><button class="cta" data-go="rsvp">RSVP</button>
-</div></div></nav>
-
-<style>
-.hero{position:relative;min-height:calc(100svh - 62px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:56px;padding:56px max(20px,calc((100vw - 1180px)/2)) 72px;overflow:hidden;background:radial-gradient(ellipse at 15% 20%,rgba(168,118,124,.22),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(242,182,73,.10),transparent 50%),var(--bg)}
-.htext{position:relative;z-index:2;text-align:center}
-.pre{font-family:Cinzel,serif;font-size:15px;letter-spacing:.24em;color:var(--gold2);margin-bottom:26px}
-.names{font-size:clamp(40px,6vw,74px);line-height:1.04;letter-spacing:.05em}
-.names .amp{display:block;font-size:.6em;margin:.14em 0;color:var(--gold2)}
-.when{font-family:Cinzel,serif;font-size:clamp(16px,1.8vw,20px);letter-spacing:.22em;margin-top:26px;color:var(--ink)}
-.cd{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);margin-top:30px}
-.cd div{text-align:center}.cd b{display:block;font-family:Cinzel,serif;font-weight:400;font-size:clamp(30px,4vw,46px);color:var(--gold);line-height:1}
-.cd span{font-size:15px;color:var(--mute)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
-.btn{font-family:Cinzel,serif;font-size:15px;letter-spacing:.1em;padding:14px 28px;border-radius:40px;border:1px solid var(--gold);background:var(--gold);color:#1f1b25;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center}
-.btn.ghost{background:none;color:var(--gold)}
-.btn:hover{filter:brightness(1.08)}
-.arch{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:9/16;max-height:min(78vh,680px)}
-.arch::before{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:999px 999px 8px 8px;opacity:.7}
-.arch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 6px 6px;background:#000}
-@media(max-width:900px){
-.hero{display:block;min-height:calc(100svh - 62px);padding:0;background:#000}
-.arch{position:absolute;inset:0;width:100%;max-height:none;aspect-ratio:auto}
-.arch::before{display:none}
-.arch video{border-radius:0;opacity:.85}
-.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,26,.15) 0%,rgba(22,18,26,.25) 35%,rgba(22,18,26,.92) 72%,var(--bg) 100%)}
-.htext{position:absolute;left:0;right:0;bottom:0;padding:0 20px 44px}
-.names,.when,.pre{text-shadow:0 2px 16px rgba(0,0,0,.7)}
-}
-</style>
+<nav class="site-nav" aria-label="Main navigation">
+<a class="brand" href="#top">G<span>&</span>G <span>’27</span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#story">Our Story</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#faq">Q&A</a><a class="nav-rsvp" href="#rsvp">RSVP</a>
+</div></nav>
 <header class="hero" id="top">
-<div class="htext">
-<h1 class="names">Ivie Grace Alao<span class="amp">&amp;</span>John Great Aigbodion</h1>
-<p class="when" id="when">27 · February · 2027</p>
-<div class="cd" id="cd" aria-live="off"></div>
-<div class="btns"><button class="btn" data-go="rsvp">RSVP</button><button class="btn ghost" data-go="weekend">See the day</button></div>
-</div>
-<div class="arch"><video id="vid" src="img/proposal.mp4" poster="img/proposal.jpg" autoplay muted loop playsinline preload="metadata" aria-label="John proposing to Ivie on the beach"></video></div>
+<div class="hero-media"><video id="heroVideo" src="img/proposal.mp4" poster="img/proposal.jpg" autoplay muted loop playsinline preload="metadata" aria-label="John's proposal to Ivie"></video></div><div class="hero-shade"></div>
+<div class="hero-content">
+<p class="eyebrow hero-overline">With joy and gratitude, we invite you</p>
+<h1>John Great <span>&</span> Ivie Grace</h1>
+<p class="hero-date" id="heroDate">26 — 27 February 2027 · Lagos, Nigeria</p>
+<div class="countdown" id="countdown" aria-label="Countdown to the wedding"></div>
+<div class="hero-actions"><a class="button light" href="#rsvp">Kindly RSVP</a><a class="button outline" style="border-color:#fff;color:#fff" href="#schedule">Explore the celebration</a></div>
+</div><a class="scroll-cue" href="#story">Scroll to explore</a>
 </header>
-
-<style>
-.story{background:var(--plum)}
-.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
-.stack{position:relative;height:500px;max-width:400px;margin:0 auto;width:100%;cursor:pointer;border:0;background:none;padding:0}
-.stack figure{position:absolute;inset:0 0 40px;margin:0;background:var(--ivory);padding:14px 14px 58px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.stack img{width:100%;height:100%;object-fit:cover}
-.stack figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#3a2a32;font-style:italic;font-size:20px}
-.hint{text-align:center;color:var(--mute);font-size:16px;margin-top:6px}
-.stxt{max-width:520px}
-.stxt h3{font-size:26px;margin-bottom:14px}
-.stxt .soon{border-left:2px solid var(--gold);padding-left:18px;color:var(--mute);font-style:italic}
-.verse{margin-top:30px;font-size:22px;font-style:italic;color:var(--ink)}
-.verse span{display:block;font-family:Cinzel,serif;font-style:normal;font-size:14px;letter-spacing:.12em;color:var(--gold2);margin-top:8px}
-@media(max-width:860px){.sgrid{grid-template-columns:1fr}.stack{height:440px;max-width:330px}}
-</style>
-<section class="sec story" id="story"><div class="wrap">
-<p class="kick rv">Our story</p>
-<h2 class="rv">Great, meet Grace</h2>
-<div class="sgrid">
-<div class="rv"><button class="stack" id="stack" aria-label="Show next photo"></button><p class="hint">Tap the photos</p></div>
-<div class="stxt rv">
-<h3>How it began</h3>
-<p class="soon">Ivie and John's story, in their own words, is on its way. Check back soon.</p>
-<p>At the Kingdom Leadership Convention in 2025, they stood in front of a backdrop with two words on it, in letters taller than both of them: <em>Great Grace</em>. His name, then hers.</p>
-<p class="verse">“But by the grace of God I am what I am.”<span>1 Corinthians 15:10</span></p>
-</div>
-</div>
+<section class="section story" id="story"><div class="inner">
+<div class="center reveal"><p class="eyebrow section-kicker">A little about us</p><h2 class="section-title">Our story</h2></div>
+<div class="story-grid">
+<div class="story-photo reveal"><img src="img/greatgrace-wide.jpg" alt="John Great and Ivie Grace together at the Great Grace backdrop" loading="lazy"></div>
+<div class="story-copy reveal"><p class="serif">A story held by grace, and a future we get to build together.</p><p>Some moments become markers in a story. At the Kingdom Leadership Convention in 2025, John and Ivie stood before a backdrop carrying two words: <em>Great Grace</em>. His name, then hers. A beautiful reminder of the grace that has brought them here.</p><p>Now, with grateful hearts, they look forward to beginning a new chapter — surrounded by family, friends and everyone who has been part of their journey.</p><div class="story-verse">“But by the grace of God I am what I am.”<small>1 Corinthians 15:10</small></div></div>
+</div></div></section>
+<section class="band"><p>“The Lord has done great things for us, and we are filled with joy.”</p><small>Psalm 126:3</small></section>
+<section class="section schedule" id="schedule"><div class="inner">
+<div class="center reveal"><p class="eyebrow section-kicker">Save the dates</p><h2 class="section-title" id="scheduleTitle">The celebration</h2><p class="section-intro">Two days, three special moments. We would love to celebrate with you.</p></div>
+<div class="timeline" id="timeline"></div>
 </div></section>
-
-<style>
-.wk{background:var(--bg)}
-.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:52px}
-.ev{border:1px solid var(--line);border-radius:4px;padding:36px 30px 30px;background:linear-gradient(180deg,rgba(43,23,36,.6),rgba(22,18,26,.2));display:flex;flex-direction:column}
-.ev h3{font-size:24px;letter-spacing:.06em}
-.ev .d{font-family:Cinzel,serif;color:var(--ink);font-size:17px;letter-spacing:.14em;margin:16px 0 2px}
-.ev .t{font-family:Cinzel,serif;color:var(--gold);font-size:34px;line-height:1.1;margin-bottom:18px}
-.ev .v{color:var(--ink);margin-bottom:16px}
-.ev .v b{display:block;font-weight:600}
-.ev a.map{color:var(--gold);font-family:Cinzel,serif;font-size:14px;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--line);align-self:flex-start;padding:10px 0 4px}
-.ev a.map:hover{border-color:var(--gold)}
-.sw{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:auto;padding-top:24px;border-top:1px solid var(--line)}
-.sw .l{width:100%;font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;color:var(--gold2)}
-.sw span{display:flex;align-items:center;gap:8px;font-size:17px}
-.sw i{width:20px;height:20px;border-radius:3px;display:inline-block;border:1px solid rgba(255,255,255,.2)}
-.note{text-align:center;color:var(--mute);max-width:640px;margin:36px auto 0;font-style:italic}
-</style>
-<section class="sec wk" id="weekend"><div class="wrap">
-<p class="kick rv">The day</p>
-<h2 class="rv" id="wkTitle">Join us</h2>
-<div class="evs" id="evs"></div>
-<p class="note rv" id="wkNote"></p>
-</div></section>
-
-<style>
-.gal{background:var(--deep);padding-bottom:72px}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px max(20px,calc((100vw - 1180px)/2)) 24px;scrollbar-width:thin;scrollbar-color:var(--mauve) transparent}
-.strip figure{flex:0 0 auto;margin:0;height:min(62vh,520px);scroll-snap-align:center}
-.strip img{height:100%;width:auto;object-fit:cover;border-radius:2px}
-.gnav{display:flex;justify-content:center;gap:14px}
-.gnav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:22px;cursor:pointer}
-.gnav button:hover{background:var(--gold);color:var(--deep)}
-</style>
-<section class="sec gal" id="gallery">
-<p class="kick rv">Gallery</p>
-<h2 class="rv">Moments so far</h2>
-<div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
-<div class="gnav"><button id="gp" aria-label="Previous photo">‹</button><button id="gn" aria-label="Next photo">›</button></div>
+<section class="section gallery" id="gallery"><div class="gallery-head center reveal"><p class="eyebrow section-kicker">A few favourite moments</p><h2 class="section-title">The two of us</h2><p class="section-intro" style="color:#f0eddf">A glimpse into the memories that brought us here.</p></div>
+<div class="gallery-track" id="galleryTrack" tabindex="0" aria-label="Wedding photo gallery"></div><div class="gallery-controls"><button id="galleryPrev" aria-label="Previous photos">‹</button><button id="galleryNext" aria-label="Next photos">›</button></div>
 </section>
-
-<style>
-.rs{background:radial-gradient(ellipse at 0% 100%,rgba(168,118,124,.28),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(242,182,73,.12),transparent 45%),var(--plum);overflow:hidden}
-form{position:relative;z-index:2;max-width:620px;margin:44px auto 0;display:grid;gap:22px}
-label,.lg{font-family:Cinzel,serif;font-size:14px;letter-spacing:.1em;color:var(--gold2);display:block;margin-bottom:8px}
-input[type=text],textarea,select{width:100%;background:rgba(22,18,26,.7);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:18px;min-height:52px}
-input[type=text]:focus,textarea:focus,select:focus{border-color:var(--gold);outline:none}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opts label{margin:0;font-family:"Cormorant Garamond",serif;font-size:18px;letter-spacing:0;color:var(--ink);border:1px solid var(--line);border-radius:40px;padding:10px 18px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px}
-.opts input{accent-color:var(--gold);width:18px;height:18px}
-.opts label:has(input:checked){border-color:var(--gold);background:rgba(242,182,73,.12)}
-.send{justify-self:center;margin-top:8px}
-.err{color:#f0a3a3;text-align:center;min-height:1.4em;margin:0}
-.after{text-align:center;color:var(--mute);font-size:17px}
-.after a{color:var(--gold)}
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;text-align:center;margin-top:8px}
-.opt{text-transform:none;letter-spacing:0;color:var(--mute);font-family:'Cormorant Garamond',serif}
-.done{max-width:620px;margin:44px auto 0;text-align:center;border:1px solid var(--gold);border-radius:4px;padding:40px 24px}.done h3{font-size:26px;margin-bottom:12px}
-.contacts a{color:var(--ink);text-decoration:none;display:block;padding:6px}.contacts a:hover b{text-decoration:underline}
-.contacts div{font-size:17px}.contacts b{display:block;font-family:Cinzel,serif;font-weight:400;color:var(--gold)}
-</style>
-<section class="sec rs" id="rsvp">
-<div class="wrap">
-<p class="kick rv">RSVP</p>
-<h2 class="rv">Will you be there?</h2>
-<form id="f" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="rsvp">
-<input type="hidden" name="guest-link" id="gl" value="">
-<input type="hidden" name="events" id="evHidden" value="">
-<p hidden><label>Leave this empty <input name="bot-field"></label></p>
-<div><label for="nm">Your name</label><input type="text" id="nm" name="name" autocomplete="name" placeholder="As it appears on your invitation"></div>
-<div><label for="ph">Phone number <span class="opt">(optional)</span></label><input type="text" id="ph" name="phone" inputmode="tel" autocomplete="tel"></div>
-<div><span class="lg">Your reply</span><div class="opts">
-<label><input type="radio" name="reply" value="Joyfully accepts" checked> Joyfully accepts</label>
-<label><input type="radio" name="reply" value="Regretfully declines"> Regretfully declines</label></div></div>
-<div id="evWrap"><span class="lg">I'll be at</span><div class="opts" id="evOpts"></div></div>
-<div><label for="msg">A note for the couple <span class="opt">(optional)</span></label><textarea id="msg" name="note" rows="3"></textarea></div>
-<p class="err" id="err" role="alert"></p>
-<button class="btn send" type="submit" id="sendBtn">Send my RSVP</button>
-<p class="after">Rather message someone? WhatsApp or call:</p>
-<div class="contacts" id="contacts"></div>
-</form>
-<div class="done" id="done" hidden tabindex="-1"><h3 class="cz">Thank you, <span id="doneName"></span></h3><p id="doneMsg"></p></div>
+<section class="section rsvp" id="rsvp"><div class="inner">
+<div class="center reveal"><p class="eyebrow section-kicker">We hope you can join us</p><h2 class="section-title">Kindly respond</h2><p class="section-intro">Please let us know if you'll be celebrating with us.</p></div>
+<div class="rsvp-card reveal">
+<form class="rsvp-form" id="rsvpForm" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="rsvp"><input type="hidden" name="guest-link" id="guestLink" value=""><input type="hidden" name="events" id="selectedEvents" value="">
+<p hidden><label>Leave this field empty <input name="bot-field"></label></p>
+<div class="field"><label for="guestName">Your full name</label><input type="text" id="guestName" name="name" autocomplete="name" placeholder="As it appears on your invitation" required></div>
+<div class="field"><label for="guestPhone">Phone number <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input type="text" id="guestPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+234"></div>
+<fieldset class="field" style="border:0;padding:0;margin:0"><legend>Your response</legend><div class="choices"><label><input type="radio" name="reply" value="Joyfully accepts" checked> Joyfully accepts</label><label><input type="radio" name="reply" value="Regretfully declines"> Regretfully declines</label></div></fieldset>
+<div class="field" id="eventField"><span class="field-label" style="display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--olive-dark);margin-bottom:9px">Which events will you attend?</span><div class="choices" id="eventChoices"></div></div>
+<div class="field"><label for="guestNote">A note for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea id="guestNote" name="note" rows="3" placeholder="Leave us a little message..."></textarea></div>
+<p class="form-error" id="formError" role="alert"></p><button class="button" id="submitRsvp" type="submit">Send my RSVP</button>
+<p class="form-note">Need help? You can also reach our wedding contacts below.</p><div class="contact-row" id="contactRow"></div>
+</form><div class="thanks" id="thankYou" hidden tabindex="-1"><h3 class="serif">Thank you, <span id="thankName"></span>.</h3><p id="thankMessage">Your response has been received.</p></div>
+</div></div></section>
+<section class="section faq" id="faq"><div class="inner">
+<div class="center reveal"><p class="eyebrow section-kicker">A few helpful details</p><h2 class="section-title">Good to know</h2></div><div class="faq-list" id="faqList"></div>
 </div></section>
-
-<style>
-.gifts{background:var(--bg);text-align:center}
-.gifts p{max-width:600px;margin:22px auto 0}
-.gifts .soon{color:var(--mute);font-style:italic}
-</style>
-<section class="sec gifts" id="gifts"><div class="wrap">
-<p class="kick rv">Gifts</p>
-<h2 class="rv">Your presence is the gift</h2>
-<p class="rv">Ivie and John are grateful that you'll celebrate with them. For anyone who would like to bless their new home, details will be shared here.</p>
-<p class="soon rv">Gift details coming soon.</p>
-</div></section>
-
-<style>
-.faq{background:var(--deep)}
-.qs{max-width:760px;margin:44px auto 0}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font-family:Cinzel,serif;font-size:18px;color:var(--ink);letter-spacing:.04em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:28px;color:var(--gold);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);padding-bottom:18px}
-</style>
-<section class="sec faq" id="faq"><div class="wrap">
-<p class="kick rv">Questions</p>
-<h2 class="rv">Good to know</h2>
-<div class="qs" id="qs"></div>
-</div></section>
-
-<style>
-footer{background:var(--bg);text-align:center;padding:90px 20px 70px;position:relative;overflow:hidden}
-footer .names{font-size:clamp(30px,5vw,54px)}
-footer .tag{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.2em;margin-top:18px}
-footer .sm{color:var(--mute);font-size:16px;margin-top:30px}
-</style>
-<footer>
-<p class="names cz">Ivie <span style="color:var(--gold2)">&amp;</span> John</p>
-<p class="tag">#GreatGrace</p>
-<p class="sm" id="fdate"></p>
-</footer>
-
+<footer class="closing"><h2>John Great <span>&</span> Ivie Grace</h2><p class="tag">#GreatGrace27</p><p class="foot-date" id="footerDate">26 — 27 February 2027 · Lagos, Nigeria</p></footer>
 <script>
-{
-const EV={
- trad:{t:'Traditional Wedding',day:'Friday, 26 February 2027',time:'3:00 PM',at:Date.UTC(2027,1,26,14),v:['Ransome-Kuti Road','UNILAG Staff Quarters, close to First Bank and DLC at 2nd Gate'],q:'Ransome-Kuti Road, UNILAG Staff Quarters, Akoka, Lagos',c:[['Dusty Rose','#cdaab0'],['Champagne Gold','#f8e4b4']]},
- church:{t:'Church Wedding',day:'Saturday, 27 February 2027',time:'11:00 AM',at:Date.UTC(2027,1,27,10),v:['Foursquare Gospel Church in Nigeria','National Headquarters, 62/63 Akinwunmi Street, Alagomeji, Yaba'],q:'Foursquare Gospel Church National Headquarters, 62 Akinwunmi Street, Alagomeji, Yaba, Lagos',c:[['Mauve','#a8767c'],['Ivory','#fcf7ea']]},
- rec:{t:'Reception',day:'Saturday, 27 February 2027',time:'2:00 PM',at:Date.UTC(2027,1,27,13),v:['Vineyard Christian Ministries','34/36 Osolo Way, off M/M Int\'l Airport Road, Ajao Estate, Lagos'],q:'Vineyard Christian Ministries, 34 Osolo Way, Ajao Estate, Lagos',c:null}
+(function(){
+"use strict";
+var EVENTS={
+trad:{title:"Traditional Wedding",date:"Friday, 26 February 2027",time:"4:00 PM – 6:00 PM",map:"Ransome-Kuti Road, UNILAG Staff Quarters, Akoka, Lagos",description:"Join us as we celebrate our union in the beauty of our culture and tradition. Come dressed in your finest and share this joyful day with us, as our families come together in love, music and celebration.",colours:[["Dusty Rose","#cdaab0"],["Champagne Gold","#f8e4b4"]]},
+church:{title:"Church Wedding",date:"Saturday, 27 February 2027",time:"11:00 AM",map:"Foursquare Gospel Church National Headquarters, 62/63 Akinwunmi Street, Alagomeji, Yaba, Lagos",description:"Join us as we exchange our vows and give thanks to God for the gift of love and the journey ahead.",colours:[["Mauve","#a8767c"],["Ivory","#fcf7ea"]]},
+rec:{title:"Wedding Reception",date:"Saturday, 27 February 2027",time:"2:00 PM",map:"Vineyard Christian Ministries, 34/36 Osolo Way, off M/M International Airport Road, Ajao Estate, Lagos",description:"The celebration continues. We look forward to sharing a joyful afternoon of food, music, dancing and beautiful memories.",colours:[]}
 };
-const TIERS={
- 'gg-ivory':{ev:['trad','church','rec'],when:'26 & 27 · February · 2027',title:'Three moments, two days'},
- 'gg-mauve':{ev:['trad','church'],when:'26 & 27 · February · 2027',title:'Two moments, two days'},
- 'church':{ev:['church'],when:'27 · February · 2027',title:'The church wedding'}
-};
-const CON=[['Jeremy','2349050772646','+234 905 077 2646'],['Favour','2348100793538','+234 810 079 3538'],['Odun','2348134433024','+234 813 443 3024']];
-const PICS=[['hero-door','Ivie and John in white, arm in arm at the church door'],['door-kick','Ivie and John laughing in white outside a church door'],['church-laugh','John in a grey suit with Ivie leaning on his shoulder'],['angel','Ivie and John in front of a neon angel-wings wall'],['door-pair','Ivie and John in white at the church door'],['greatgrace-wide','The couple in front of the Great Grace backdrop'],['door-cheer','Ivie and John celebrating, arms raised'],['car-smile','Ivie smiling in the car'],['church-bow','John bowing playfully to Ivie'],['door-stand','Ivie and John standing in white'],['car-pair','Ivie and John in the car']];
-const STACK=[['then','Way back when'],['car-pair','Road trips'],['greatgrace-hug','Great Grace, 2025'],['ring','The ring']];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=id=>document.getElementById(id);
-
-let key=location.hash.slice(1);
-if(!TIERS[key]){try{key=localStorage.getItem('gg-tier')}catch(e){key=null}}
-if(!TIERS[key])key='church';
-try{localStorage.setItem('gg-tier',key)}catch(e){}
-const T=TIERS[key];
-const evs=T.ev.map(k=>({k,...EV[k]}));
-if(key==='church')evs[0].c=[['Dusty Rose','#cdaab0'],['Champagne Gold','#f8e4b4'],['Mauve','#a8767c'],['Ivory','#fcf7ea']];
-
-$('when').textContent=T.when;
-$('fdate').textContent=T.when.replace(/ · /g,' ')+' · Lagos';
-$('wkTitle').textContent=T.title;
-$('evs').innerHTML=evs.map(e=>`<article class="ev rv"><h3>${e.t}</h3><p class="d">${e.day}</p><p class="t">${e.time}</p><p class="v"><b>${esc(e.v[0])}</b>${esc(e.v[1])}</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}" target="_blank" rel="noopener">Open in Maps →</a>${e.c?`<div class="sw"><span class="l">Colours of the day</span>${e.c.map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</div>`:''}</article>`).join('');
-$('wkNote').textContent=T.ev.includes('rec')?'The reception begins three hours after the church service starts, across the city in Ajao Estate. Saturday traffic in Lagos can be slow, so plan your route ahead.':'';
-$('evOpts').innerHTML=evs.map(e=>`<label><input type="checkbox" name="ev" value="${e.t}" checked> ${e.t}</label>`).join('');
-if(evs.length<2)$('evWrap').style.display='none';
-$('contacts').innerHTML=CON.map(c=>`<div><a href="https://wa.me/${c[1]}" target="_blank" rel="noopener"><b>${c[0]}</b>${c[2]}</a></div>`).join('');
-$('gl').value={'gg-ivory':'Full weekend','gg-mauve':'Traditional + church','church':'Church only'}[key];
-
-const QS=[
- ['What should I wear?',key==='church'?'The colours of the day are Dusty Rose, Champagne Gold, Mauve and Ivory. Any of them, alone or together, is perfect.':'Each event has its own colours. Traditional wedding: Dusty Rose and Champagne Gold. Church wedding: Mauve and Ivory. You will find them on each card above.'],
- ['How do I RSVP?','Fill in the form on this page and press Send. If you would rather message someone, Jeremy, Favour or Odun can take your reply on WhatsApp or by phone.'],
- ['Where do I share photos from the day?','Post them with #GreatGrace so Ivie and John can find every one.'],
- ['Who do I contact with a question?','Jeremy (+234 905 077 2646), Favour (+234 810 079 3538) or Odun (+234 813 443 3024).']
-];
-if(T.ev.includes('rec'))QS.splice(1,0,['How do I get from the church to the reception?','The church is in Alagomeji, Yaba and the reception is at Vineyard Christian Ministries in Ajao Estate, off the airport road. Use the map links on each card, and leave time for Lagos traffic.']);
-$('qs').innerHTML=QS.map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
-
-$('strip').innerHTML=PICS.map(p=>`<figure><img src="img/${p[0]}.jpg" alt="${p[1]}" loading="lazy"></figure>`).join('');
-const strip=$('strip');
-const step=d=>{const f=[...strip.children];const mid=strip.scrollLeft+strip.clientWidth/2;let i=f.findIndex(x=>x.offsetLeft+x.offsetWidth/2>=mid-2);i=Math.max(0,Math.min(f.length-1,i+d));f[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
-$('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
-strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
-
-const stack=$('stack');let order=STACK.map((_,i)=>i);
-stack.innerHTML=STACK.map(s=>`<figure><img src="img/${s[0]}.jpg" alt=""><figcaption>${s[1]}</figcaption></figure>`).join('');
-const figs=[...stack.children];const rot=[-4,3,-1.5,5];
-const lay=()=>order.forEach((idx,pos)=>{const f=figs[idx];f.style.zIndex=10-pos;f.style.transform=`rotate(${rot[pos]}deg) translate(${pos*6}px,${pos*8}px)`});
-lay();
-stack.onclick=()=>{const top=figs[order[0]];top.style.transform='translate(120%,-10%) rotate(18deg)';top.style.opacity='0';setTimeout(()=>{order.push(order.shift());top.style.opacity='1';lay()},420)};
-
-const vid=$('vid');if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
-const cd=$('cd');const target=evs[0].at;
-const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));const u=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'minutes']];cd.innerHTML=s?u.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join(''):'<div><b>Today!</b></div>'};
-tick();setInterval(tick,30000);
-
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth'})}));
-
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-const form=$('f');
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- const name=$('nm').value.trim();
- if(!name){$('err').textContent='Please add your name.';$('nm').focus();return}
- const att=form.querySelector('input[name=reply]:checked').value;
- const picked=[...form.querySelectorAll('input[name=ev]:checked')].map(i=>i.value);
- if(att==='Joyfully accepts'&&evs.length>1&&!picked.length){$('err').textContent='Please choose at least one event.';return}
- $('evHidden').value=att==='Joyfully accepts'?(evs.length>1?picked:evs.map(x=>x.t)).join(', '):'';
- $('err').textContent='';
- const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
- const fd=new FormData(form);fd.delete('ev');
- try{
-  const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});
-  if(!r.ok)throw new Error(r.status);
-  form.hidden=true;$('doneName').textContent=name.split(' ')[0];
-  $('doneMsg').textContent=att==='Joyfully accepts'?'Your reply is in. Ivie and John can\'t wait to celebrate with you.':'Your reply is in. You\'ll be missed, and Ivie and John are grateful you let them know.';
-  const d=$('done');d.hidden=false;d.focus();
- }catch(err){
-  btn.disabled=false;btn.textContent='Send my RSVP';
-  $('err').textContent='That didn\'t go through. Please try again, or send your reply to Jeremy, Favour or Odun on WhatsApp below.';
- }
-});
-}
+var TIERS={"gg-ivory":{events:["trad","church","rec"],label:"Traditional, church and reception",date:"26 — 27 February 2027 · Lagos, Nigeria",title:"The full celebration"},"gg-mauve":{events:["trad","church"],label:"Traditional and church",date:"26 — 27 February 2027 · Lagos, Nigeria",title:"Two days of celebration"},"church":{events:["church"],label:"Church only",date:"27 February 2027 · Lagos, Nigeria",title:"The church celebration"}};
+var CONTACTS=[["Jeremy","+234 905 077 2646","2349050772646"],["Favour","+234 810 079 3538","2348100793538"],["Odun","+234 813 443 3024","2348134433024"]];
+var PHOTOS=[["hero-door","John and Ivie together"],["door-kick","John and Ivie laughing together"],["church-laugh","A joyful moment together"],["angel","John and Ivie at the angel wings backdrop"],["door-pair","The couple standing together"],["greatgrace-wide","The couple at the Great Grace backdrop"],["door-cheer","A celebration moment"],["car-smile","Ivie smiling"],["church-bow","A playful moment"],["door-stand","John and Ivie standing together"],["car-pair","The couple together"]];
+var $=function(id){return document.getElementById(id)};
+var key=location.hash.replace("#","");if(!TIERS[key])key="church";var tier=TIERS[key];var invited=tier.events.map(function(k){return EVENTS[k]});
+$("heroDate").textContent=tier.date;$("footerDate").textContent=tier.date;$("scheduleTitle").textContent=tier.title;$("guestLink").value=tier.label;
+var timeline=$("timeline");
+timeline.innerHTML=tier.events.map(function(k){var e=EVENTS[k];var colours=e.colours.length?'<div class="swatches"><small>Colours of the day</small>'+e.colours.map(function(c){return '<span class="swatch"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>'}).join("")+'</div>':"";var maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.map);return '<article class="event reveal"><p class="event-date">'+e.date+'</p><h3>'+e.title+'</h3><p class="event-time">'+e.time+'</p><div class="event-meta"><span>⌖ '+e.map+'</span></div><p>'+e.description+'</p><div class="event-links"><a href="'+maps+'" target="_blank" rel="noopener">Directions ↗</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title+" — John Great & Ivie Grace")+'&dates='+ (k==="trad"?"20270226T150000/20270226T170000":k==="church"?"20270227T100000/20270227T120000":"20270227T130000/20270227T170000") +'&details='+encodeURIComponent("Celebrate with John Great and Ivie Grace.")+'&location='+encodeURIComponent(e.map)+'" target="_blank" rel="noopener">Add to calendar ↗</a></div>'+colours+'</article>'}).join("");
+$("eventChoices").innerHTML=invited.map(function(e){var k=Object.keys(EVENTS).filter(function(x){return EVENTS[x]===e})[0];return '<label><input type="checkbox" name="event" value="'+e.title+'" checked> '+e.title+'</label>'}).join("");
+if(invited.length<2)$("eventField").hidden=true;
+$("contactRow").innerHTML=CONTACTS.map(function(c){return '<a href="https://wa.me/'+c[2]+'" target="_blank" rel="noopener">'+c[0]+' · '+c[1]+'</a>'}).join("");
+var questions=[["What should I wear?","The traditional wedding colours are Dusty Rose and Champagne Gold. The church wedding colours are Mauve and Ivory. Please refer to the event details above."],["How do I RSVP?","Complete the RSVP form on this page. If you need help, you can contact any of the wedding contacts listed below the form."],["Where do I share photos from the day?","Share your photos using #GreatGrace27 so John and Ivie can find and enjoy the memories."],["Who can I contact with a question?","You can reach Jeremy, Favour or Odun using the contact details in the RSVP section."]];
+if(tier.events.indexOf("rec")!==-1)questions.splice(1,0,["How do I get from the church to the reception?","The church is in Alagomeji, Yaba and the reception is at Vineyard Christian Ministries in Ajao Estate. Please allow enough time for Lagos traffic."]);
+$("faqList").innerHTML=questions.map(function(q){return "<details class='reveal'><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("");
+$("galleryTrack").innerHTML=PHOTOS.map(function(p){return '<figure><img src="img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"></figure>'}).join("");
+var track=$("galleryTrack");function moveGallery(direction){var item=track.querySelector("figure");track.scrollBy({left:direction*(item?item.getBoundingClientRect().width+18:300),behavior:"smooth"})}
+$("galleryPrev").addEventListener("click",function(){moveGallery(-1)});$("galleryNext").addEventListener("click",function(){moveGallery(1)});
+track.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();moveGallery(-1)}if(e.key==="ArrowRight"){e.preventDefault();moveGallery(1)}});
+var nav=$("navLinks"),toggle=$("menuToggle");toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"})});
+var target=Date.UTC(2027,1,27,10,0,0);function countdown(){var seconds=Math.max(0,Math.floor((target-Date.now())/1000));var units=[["days",Math.floor(seconds/86400)],["hours",Math.floor(seconds%86400/3600)],["minutes",Math.floor(seconds%3600/60)],["seconds",seconds%60]];$("countdown").innerHTML=units.map(function(u){return "<div><strong>"+u[1]+"</strong><span>"+u[0]+"</span></div>"}).join("")}countdown();setInterval(countdown,1000);
+var video=$("heroVideo");if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){video.pause();video.removeAttribute("autoplay")}
+if("IntersectionObserver" in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}})},{threshold:.12});document.querySelectorAll(".reveal").forEach(function(el){observer.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible")})}
+var form=$("rsvpForm");form.addEventListener("submit",async function(event){event.preventDefault();var name=$("guestName").value.trim();var error=$("formError");if(!name){error.textContent="Please enter your name."; $("guestName").focus();return}var reply=form.querySelector('input[name="reply"]:checked').value;var selected=Array.prototype.slice.call(form.querySelectorAll('input[name="event"]:checked')).map(function(input){return input.value});if(reply==="Joyfully accepts"&&invited.length>1&&!selected.length){error.textContent="Please select at least one event.";return}$("selectedEvents").value=reply==="Joyfully accepts"?(invited.length>1?selected:invited.map(function(e){return e.title})).join(", "):"";error.textContent="";var button=$("submitRsvp");button.disabled=true;button.textContent="Sending…";var data=new FormData(form);try{var response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});if(!response.ok)throw new Error("Submission failed");form.hidden=true;$("thankName").textContent=name.split(/\s+/)[0];$("thankMessage").textContent=reply==="Joyfully accepts"?"Your reply is in. John and Ivie can't wait to celebrate with you.":"Your reply is in. You'll be missed, and John and Ivie are grateful you let them know.";$("thankYou").hidden=false;$("thankYou").focus()}catch(err){button.disabled=false;button.textContent="Send my RSVP";error.textContent="Your response could not be sent. Please try again or contact one of the wedding contacts below."}});
+})();
 </script>
 </body>
 </html>

@@ -345,7 +345,9 @@ if(musicPlayer&&musicAudio&&weddingPlaylist.length){
   // Try autoplay where permitted; otherwise begin on the visitor's first interaction.
   loadMusicTrack(0,false);
   if(!musicMuted){var autoAttempt=musicAudio.play();if(autoAttempt&&autoAttempt.then){autoAttempt.then(function(){musicStarted=true;showMusicTrack()}).catch(function(){showMusicTrack()})}}
-  ["pointerdown","touchstart","keydown"].forEach(function(type){document.addEventListener(type,function(event){if(event.target&&event.target.closest&&event.target.closest("#ggMusicPlayer"))return;if(!musicStarted&&!musicMuted)startMusicFromGesture()},{once:true,passive:true})});
+  // Start on the visitor's first genuine scroll gesture (desktop or mobile).
+  // Keep listening until playback succeeds because browsers may reject an early attempt.
+  ["scroll","wheel","touchmove"].forEach(function(type){document.addEventListener(type,function(event){if(event.target&&event.target.closest&&event.target.closest("#ggMusicPlayer"))return;if(!musicStarted&&!musicMuted)startMusicFromGesture()},{passive:true})});
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&!musicAudio.paused&&!musicAudio.ended){var resume=musicAudio.play();if(resume&&resume.catch)resume.catch(function(){})}});
   showMusicTrack();
 }

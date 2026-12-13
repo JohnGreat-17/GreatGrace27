@@ -327,28 +327,111 @@ var video=$("heroVideo");if(window.matchMedia&&window.matchMedia("(prefers-reduc
 document.documentElement.classList.add("has-reveal");if("IntersectionObserver" in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}})},{threshold:.12});document.querySelectorAll(".reveal").forEach(function(el){observer.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible")})}
 var form=$("rsvpForm");form.addEventListener("submit",async function(event){event.preventDefault();var name=$("guestName").value.trim();var error=$("formError");if(!name){error.textContent="Please enter your name."; $("guestName").focus();return}var reply=form.querySelector('input[name="reply"]:checked').value;var selected=Array.prototype.slice.call(form.querySelectorAll('input[name="event"]:checked')).map(function(input){return input.value});if(reply==="Joyfully accepts"&&invited.length>1&&!selected.length){error.textContent="Please select at least one event.";return}$("selectedEvents").value=reply==="Joyfully accepts"?(invited.length>1?selected:invited.map(function(e){return e.title})).join(", "):"";error.textContent="";var button=$("submitRsvp");button.disabled=true;button.textContent="Sending…";var data=new FormData(form);try{var response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});if(!response.ok)throw new Error("Submission failed");form.hidden=true;$("thankName").textContent=name.split(/\s+/)[0];$("thankMessage").textContent=reply==="Joyfully accepts"?"Your reply is in. John and Ivie can't wait to celebrate with you.":"Your reply is in. You'll be missed, and John and Ivie are grateful you let them know.";$("thankYou").hidden=false;$("thankYou").focus()}catch(err){button.disabled=false;button.textContent="Send my RSVP";error.textContent="Your response could not be sent. Please try again or contact one of the wedding contacts below."}});
 
-// GreatGrace soundtrack. Add uploaded MP3s here as {src:"audio/file-name.mp3", title:"Song title"}.
-var weddingPlaylist=[{"src":"audio/Perfect Love.mp3?v=2","title":"Perfect Love — Tchella X Savy Henry"},{"src":"audio/Savy Henry - LOML.mp3","title":"LOML — Savy Henry"}];
+// GreatGrace soundtrack. Playback begins automatically where permitted,
+// and otherwise starts directly from the visitor's first tap, click or key press.
+var weddingPlaylist=[{"src":"audio/Perfect Love.mp3?v=3","title":"Perfect Love — Tchella X Savy Henry"},{"src":"audio/Savy Henry - LOML.mp3","title":"LOML — Savy Henry"}];
 var musicPlayer=$("ggMusicPlayer"),musicAudio=$("ggWeddingAudio"),musicPlay=$("ggMusicPlay"),musicMute=$("ggMusicMute"),musicTitle=$("ggMusicTitle");
-if(musicPlayer&&musicAudio&&weddingPlaylist.length){
+if(musicPlayer&&musicAudio&&musicPlay&&musicMute&&weddingPlaylist.length){
   var musicIndex=0,musicStarted=false,musicMuted=false;
   try{musicMuted=localStorage.getItem("gg-music-muted")==="true"}catch(e){}
   musicAudio.muted=musicMuted;
+  musicAudio.preload="auto";
   musicPlayer.hidden=false;
-  function showMusicTrack(){musicTitle.textContent=weddingPlaylist[musicIndex].title||"Our soundtrack";musicPlay.textContent=musicAudio.paused?"▶":"Ⅱ";musicPlay.setAttribute("aria-label",musicAudio.paused?"Play soundtrack":"Pause soundtrack");musicMute.textContent=musicAudio.muted?"♪̸":"♫";musicMute.setAttribute("aria-label",musicAudio.muted?"Unmute soundtrack":"Mute soundtrack");}
-  function loadMusicTrack(index,autoplay){musicIndex=(index+weddingPlaylist.length)%weddingPlaylist.length;musicAudio.src=weddingPlaylist[musicIndex].src;showMusicTrack();if(autoplay){var attempt=musicAudio.play();if(attempt&&attempt.catch)attempt.catch(function(){showMusicTrack()});}}
-  function startMusicFromGesture(){if(musicStarted||musicMuted)return;musicStarted=true;if(!musicAudio.src)loadMusicTrack(musicIndex,false);var attempt=musicAudio.play();if(attempt&&attempt.catch)attempt.catch(function(){musicStarted=false;showMusicTrack()});}
-  musicPlay.addEventListener("click",function(){if(musicAudio.paused){if(!musicAudio.src)loadMusicTrack(musicIndex,false);musicStarted=true;var attempt=musicAudio.play();if(attempt&&attempt.catch)attempt.catch(function(){showMusicTrack()})}else{musicAudio.pause()}showMusicTrack()});
-  musicMute.addEventListener("click",function(){musicMuted=!musicMuted;musicAudio.muted=musicMuted;try{localStorage.setItem("gg-music-muted",String(musicMuted))}catch(e){}if(!musicMuted&&!musicStarted)startMusicFromGesture();showMusicTrack()});
-  musicAudio.addEventListener("play",showMusicTrack);musicAudio.addEventListener("pause",showMusicTrack);
-  musicAudio.addEventListener("ended",function(){loadMusicTrack(musicIndex+1,true)});
-  // Try autoplay where permitted; otherwise begin on the visitor's first interaction.
-  loadMusicTrack(0,false);
-  if(!musicMuted){var autoAttempt=musicAudio.play();if(autoAttempt&&autoAttempt.then){autoAttempt.then(function(){musicStarted=true;showMusicTrack()}).catch(function(){showMusicTrack()})}}
-  // Start on the visitor's first genuine scroll gesture (desktop or mobile).
-  // Keep listening until playback succeeds because browsers may reject an early attempt.
-  ["scroll","wheel","touchmove"].forEach(function(type){document.addEventListener(type,function(event){if(event.target&&event.target.closest&&event.target.closest("#ggMusicPlayer"))return;if(!musicStarted&&!musicMuted)startMusicFromGesture()},{passive:true})});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden&&!musicAudio.paused&&!musicAudio.ended){var resume=musicAudio.play();if(resume&&resume.catch)resume.catch(function(){})}});
+
+  function showMusicTrack(){
+    musicTitle.textContent=weddingPlaylist[musicIndex].title||"Our soundtrack";
+    musicPlay.textContent=musicAudio.paused?"▶":"Ⅱ";
+    musicPlay.setAttribute("aria-label",musicAudio.paused?"Play soundtrack":"Pause soundtrack");
+    musicMute.textContent=musicAudio.muted?"♪̸":"♫";
+    musicMute.setAttribute("aria-label",musicAudio.muted?"Unmute soundtrack":"Mute soundtrack");
+    musicPlayer.setAttribute("data-playing",String(!musicAudio.paused&&!musicAudio.ended));
+  }
+  function loadMusicTrack(index){
+    musicIndex=(index+weddingPlaylist.length)%weddingPlaylist.length;
+    musicAudio.src=weddingPlaylist[musicIndex].src;
+    musicAudio.load();
+    showMusicTrack();
+  }
+  function tryStartMusic(){
+    if(musicStarted||musicMuted)return;
+    if(!musicAudio.src)loadMusicTrack(musicIndex);
+    // This function is called directly by trusted user-input handlers below.
+    var attempt;
+    try{attempt=musicAudio.play()}catch(error){showMusicTrack();return}
+    if(attempt&&attempt.then){
+      attempt.then(function(){musicStarted=true;showMusicTrack()})
+        .catch(function(){musicStarted=false;showMusicTrack()});
+    }else{
+      musicStarted=true;
+      showMusicTrack();
+    }
+  }
+  function stopFirstGestureListeners(){
+    ["pointerdown","touchend","click","keydown"].forEach(function(type){
+      document.removeEventListener(type,onFirstGesture,true);
+    });
+  }
+  function onFirstGesture(event){
+    if(event.type==="keydown"&&(event.metaKey||event.ctrlKey||event.altKey))return;
+    if(event.target&&event.target.closest&&event.target.closest("#ggMusicMute")&&musicMuted)return;
+    tryStartMusic();
+    if(musicStarted)stopFirstGestureListeners();
+  }
+
+  musicPlay.addEventListener("click",function(){
+    if(musicAudio.paused){
+      if(!musicAudio.src)loadMusicTrack(musicIndex);
+      try{
+        var attempt=musicAudio.play();
+        if(attempt&&attempt.then)attempt.then(function(){musicStarted=true;showMusicTrack()}).catch(showMusicTrack);
+        else musicStarted=true;
+      }catch(error){showMusicTrack()}
+    }else{
+      musicAudio.pause();
+    }
+    showMusicTrack();
+  });
+  musicMute.addEventListener("click",function(){
+    musicMuted=!musicMuted;
+    musicAudio.muted=musicMuted;
+    try{localStorage.setItem("gg-music-muted",String(musicMuted))}catch(e){}
+    if(!musicMuted&&!musicStarted){
+      // The mute-button click itself is a valid user gesture.
+      tryStartMusic();
+    }
+    showMusicTrack();
+  });
+  musicAudio.addEventListener("play",function(){musicStarted=true;showMusicTrack()});
+  musicAudio.addEventListener("pause",showMusicTrack);
+  musicAudio.addEventListener("ended",function(){
+    musicIndex=(musicIndex+1)%weddingPlaylist.length;
+    loadMusicTrack(musicIndex);
+    if(!musicMuted){
+      var next=musicAudio.play();
+      if(next&&next.then)next.then(function(){musicStarted=true;showMusicTrack()}).catch(function(){musicStarted=false;showMusicTrack()});
+    }
+  });
+  musicAudio.addEventListener("error",function(){musicStarted=false;showMusicTrack()});
+
+  loadMusicTrack(0);
+  // Autoplay is attempted, but never relied on: browser policy may reject it.
+  if(!musicMuted){
+    try{
+      var autoAttempt=musicAudio.play();
+      if(autoAttempt&&autoAttempt.then)autoAttempt.then(function(){musicStarted=true;showMusicTrack()}).catch(function(){musicStarted=false;showMusicTrack()});
+    }catch(error){showMusicTrack()}
+  }
+  // Unlike scroll/wheel events, these handlers run within genuine user activation.
+  ["pointerdown","touchend","click","keydown"].forEach(function(type){
+    document.addEventListener(type,onFirstGesture,true);
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&musicStarted&&!musicMuted&&musicAudio.paused){
+      // Resume only if playback was already active before the page was hidden.
+      var resume=musicAudio.play();
+      if(resume&&resume.then)resume.catch(function(){});
+    }
+  });
   showMusicTrack();
 }
 

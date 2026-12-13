@@ -5,7 +5,7 @@ This is your wedding website. Everything lives in two places:
 - `index.html` holds all the words, dates, venues and settings.
 - `img/` holds the photos and the proposal video.
 
-The live site is **https://greatgrace.netlify.app**. Any change you save here goes live in about a minute.
+The live site is **https://johngreat-17.github.io/GreatGrace27/** (GitHub Pages). After you commit a change to `main`, GitHub Pages will publish it once the deployment finishes; allow a few minutes, then refresh the site.
 
 ---
 
@@ -53,9 +53,9 @@ Each invitation group gets its own link. The link decides which events a guest s
 
 | Group | Link |
 |---|---|
-| Traditional wedding, church and reception | `https://greatgrace.netlify.app/#gg-ivory` |
-| Traditional wedding and church | `https://greatgrace.netlify.app/#gg-mauve` |
-| Church only | `https://greatgrace.netlify.app` |
+| Traditional wedding, church and reception | `https://johngreat-17.github.io/GreatGrace27/#gg-ivory` |
+| Traditional wedding and church | `https://johngreat-17.github.io/GreatGrace27/#gg-mauve` |
+| Church only | `https://johngreat-17.github.io/GreatGrace27/` |
 
 These links keep things tidy, but they aren't private. Anyone forwarded a full-weekend link will see every event.
 
@@ -63,7 +63,9 @@ These links keep things tidy, but they aren't private. Anyone forwarded a full-w
 
 ## Reading your RSVPs
 
-Every reply sent from the website lands in Netlify, not in anyone's WhatsApp.
+**Important:** The RSVP form in `index.html` currently uses Netlify Forms. GitHub Pages does not process Netlify Forms, so moving the website to GitHub Pages alone will stop new RSVP submissions from being collected. Keep the site deployed on Netlify as well, or connect the form to a separate form service before relying on GitHub Pages for the live wedding site.
+
+While the form is still hosted through Netlify:
 
 1. Log in to Netlify and open the **greatgrace** project.
 2. Go to **Forms**, then **rsvp**.

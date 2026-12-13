@@ -234,6 +234,15 @@
 <div class="center reveal"><p class="eyebrow section-kicker">A few helpful details</p><h2 class="section-title">Good to know</h2></div><div class="faq-list" id="faqList"></div>
 </div></section>
 <footer class="closing"><h2>John Great <span>&</span> Ivie Grace</h2><p class="tag">#GreatGrace27</p><p class="foot-date" id="footerDate">26 — 27 February 2027 · Lagos, Nigeria</p></footer>
+<div class="gg-music-player" id="ggMusicPlayer" role="group" aria-label="Wedding soundtrack" hidden>
+  <div class="gg-music-copy">
+    <span class="gg-music-label">Our soundtrack</span>
+    <span class="gg-music-title" id="ggMusicTitle">A song for us</span>
+  </div>
+  <button type="button" id="ggMusicPlay" aria-label="Play soundtrack" title="Play soundtrack">▶</button>
+  <button type="button" id="ggMusicMute" aria-label="Mute soundtrack" title="Mute soundtrack">♫</button>
+</div>
+<audio id="ggWeddingAudio" preload="none"></audio>
 <script>
 (function(){
 "use strict";
@@ -347,7 +356,7 @@ if(musicPlayer&&musicAudio&&weddingPlaylist.length){
   // Try autoplay where permitted; otherwise begin on the visitor's first interaction.
   loadMusicTrack(0,false);
   if(!musicMuted){var autoAttempt=musicAudio.play();if(autoAttempt&&autoAttempt.then){autoAttempt.then(function(){musicStarted=true;showMusicTrack()}).catch(function(){showMusicTrack()})}}
-  ["pointerdown","touchstart","keydown"].forEach(function(type){document.addEventListener(type,function(){if(!musicStarted&&!musicMuted)startMusicFromGesture()},{once:true,passive:true})});
+  ["pointerdown","touchstart","keydown"].forEach(function(type){document.addEventListener(type,function(event){if(event.target&&event.target.closest&&event.target.closest("#ggMusicPlayer"))return;if(!musicStarted&&!musicMuted)startMusicFromGesture()},{once:true,passive:true})});
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&!musicAudio.paused&&!musicAudio.ended){var resume=musicAudio.play();if(resume&&resume.catch)resume.catch(function(){})}});
   showMusicTrack();
 }
@@ -355,15 +364,7 @@ if(musicPlayer&&musicAudio&&weddingPlaylist.length){
 })();
 </script>
 
-<div class="gg-music-player" id="ggMusicPlayer" role="group" aria-label="Wedding soundtrack" hidden>
-  <div class="gg-music-copy">
-    <span class="gg-music-label">Our soundtrack</span>
-    <span class="gg-music-title" id="ggMusicTitle">A song for us</span>
-  </div>
-  <button type="button" id="ggMusicPlay" aria-label="Play soundtrack" title="Play soundtrack">▶</button>
-  <button type="button" id="ggMusicMute" aria-label="Mute soundtrack" title="Mute soundtrack">♫</button>
-</div>
-<audio id="ggWeddingAudio" preload="none"></audio>
+
 
 </body>
 </html>

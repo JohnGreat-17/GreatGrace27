@@ -139,6 +139,13 @@
   .brand{font-size:17px}
 }
 
+
+/* Mobile photo marquee: fixed slide widths and a measured JS loop avoid Safari transform gaps */
+@media(max-width:760px){
+  .gallery-track{animation:none!important;width:max-content;max-width:none;gap:12px;overflow:visible;will-change:transform}
+  .gallery-track figure{flex:0 0 min(82vw,360px);width:min(82vw,360px);height:clamp(270px,82vw,350px);margin:0}
+  .gallery-track img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+}
 </style>
 </head>
 <body>
@@ -226,8 +233,61 @@ var questions=[["What should I wear?","The traditional wedding colours are Dusty
 if(tier.events.indexOf("rec")!==-1)questions.splice(1,0,["How do I get from the church to the reception?","The church is in Alagomeji, Yaba and the reception is at Vineyard Christian Ministries in Ajao Estate. Please allow enough time for Lagos traffic."]);
 $("faqList").innerHTML=questions.map(function(q){return "<details class='reveal'><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("");
 $("galleryTrack").innerHTML=PHOTOS.concat(PHOTOS).map(function(p){return '<figure><img src="img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="eager" decoding="async"></figure>'}).join("");
-var track=$("galleryTrack");function moveGallery(direction){var item=track.querySelector("figure");track.scrollBy({left:direction*(item?item.getBoundingClientRect().width+18:300),behavior:"smooth"})}var galleryMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(galleryMotion){track.style.animation="none";track.style.transform="none";track.style.width="100%";track.style.overflowX="auto";track.style.padding="54px 24px 24px";track.style.scrollSnapType="x mandatory";}
-$("galleryPrev").addEventListener("click",function(){moveGallery(-1)});$("galleryNext").addEventListener("click",function(){moveGallery(1)});
+var track=$("galleryTrack");
+var galleryMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var mobileGallery=window.matchMedia&&window.matchMedia("(max-width: 760px)");
+var galleryOffset=0,galleryCycle=0,galleryLast=0,galleryPaused=false,gallerySpeed=0;
+function measureGallery(){
+  if(!mobileGallery||!mobileGallery.matches||galleryMotion)return;
+  var first=track.children[0],repeat=track.children[PHOTOS.length];
+  if(first&&repeat){galleryCycle=repeat.offsetLeft-first.offsetLeft;gallerySpeed=galleryCycle/28000;}
+}
+function moveGallery(direction){
+  var item=track.querySelector("figure");
+  if(mobileGallery&&mobileGallery.matches&&!galleryMotion){
+    measureGallery();
+    galleryOffset+=direction*(item?item.getBoundingClientRect().width+12:300);
+    if(galleryCycle>0)galleryOffset=((galleryOffset%galleryCycle)+galleryCycle)%galleryCycle;
+    track.style.transform="translate3d("+(-galleryOffset)+"px,0,0)";
+  }else{
+    track.scrollBy({left:direction*(item?item.getBoundingClientRect().width+18:300),behavior:"smooth"});
+  }
+}
+function mobileGalleryTick(now){
+  if(mobileGallery&&mobileGallery.matches&&!galleryMotion&&!document.hidden){
+    if(!galleryPaused){
+      if(galleryLast&&galleryCycle>0){
+        galleryOffset+=(now-galleryLast)*gallerySpeed;
+        if(galleryOffset>=galleryCycle)galleryOffset%=galleryCycle;
+        track.style.transform="translate3d("+(-galleryOffset)+"px,0,0)";
+      }
+      galleryLast=now;
+    }else galleryLast=0;
+  }else{
+    galleryLast=0;
+    if(!mobileGallery||!mobileGallery.matches){galleryOffset=0;track.style.transform="";}
+  }
+  requestAnimationFrame(mobileGalleryTick);
+}
+if(mobileGallery&&mobileGallery.matches){
+  if(galleryMotion){
+    track.style.animation="none";track.style.transform="none";track.style.width="100%";
+    track.style.overflowX="auto";track.style.padding="54px 24px 24px";track.style.scrollSnapType="x mandatory";
+  }else{
+    track.style.animation="none";track.style.width="max-content";track.style.overflow="visible";
+    track.querySelectorAll("figure").forEach(function(figure){figure.style.scrollSnapAlign="none"});
+    track.querySelectorAll("img").forEach(function(img){img.addEventListener("load",measureGallery)});
+    window.addEventListener("load",measureGallery);
+    window.addEventListener("resize",measureGallery);
+    track.addEventListener("touchstart",function(){galleryPaused=true},{passive:true});
+    track.addEventListener("touchend",function(){galleryPaused=false},{passive:true});
+    track.addEventListener("touchcancel",function(){galleryPaused=false},{passive:true});
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)measureGallery()});
+    requestAnimationFrame(function(){measureGallery();requestAnimationFrame(mobileGalleryTick)});
+  }
+}
+$("galleryPrev").addEventListener("click",function(){moveGallery(-1)});
+$("galleryNext").addEventListener("click",function(){moveGallery(1)});
 track.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();moveGallery(-1)}if(e.key==="ArrowRight"){e.preventDefault();moveGallery(1)}});
 var nav=$("navLinks"),toggle=$("menuToggle");toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"})});
 var target=Date.UTC(2027,1,27,10,0,0);function countdown(){var seconds=Math.max(0,Math.floor((target-Date.now())/1000));var units=[["days",Math.floor(seconds/86400)],["hours",Math.floor(seconds%86400/3600)],["minutes",Math.floor(seconds%3600/60)],["seconds",seconds%60]];$("countdown").innerHTML=units.map(function(u){return "<div><strong>"+u[1]+"</strong><span>"+u[0]+"</span></div>"}).join("")}countdown();setInterval(countdown,1000);

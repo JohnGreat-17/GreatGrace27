@@ -215,12 +215,18 @@
 
 
 /* The two of us: continuous left-to-right photo marquee */
-.gallery-track{display:flex;width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:none;scroll-behavior:auto;animation:none!important;transform:none!important;padding:54px 24px 24px;gap:16px;will-change:scroll-position}
+.gallery-track{display:flex;width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:none;scroll-behavior:auto;animation:none!important;transform:none;padding:54px 24px 24px;gap:16px;will-change:scroll-position}
 .gallery-track::-webkit-scrollbar{display:none}
 .gallery-track figure{flex:0 0 auto;margin:0}
 .gallery-track img{display:block;height:100%;width:auto;max-width:80vw;object-fit:cover}
 @media(max-width:760px){.gallery-track{width:100%;max-width:100%;overflow:hidden;padding:40px 20px 24px;gap:12px}.gallery-track figure{flex:0 0 min(82vw,360px);width:min(82vw,360px);height:clamp(270px,82vw,350px)}.gallery-track img{width:100%;max-width:none;height:100%;object-fit:cover}}
 @media(prefers-reduced-motion:reduce){.gallery-track{scroll-behavior:auto}}
+
+/* Desktop-only CSS marquee: rightward motion is independent of scrollLeft. */
+@media(min-width:761px){
+ .gallery-track{width:max-content;max-width:none;animation:gallery-drift-right 52s linear infinite!important;will-change:transform}
+ @keyframes gallery-drift-right{from{transform:translate3d(calc(-50% - 8px),0,0)}to{transform:translate3d(0,0,0)}}
+}
 </style>
 </head>
 <body>
@@ -320,10 +326,10 @@ $("faqList").innerHTML=questions.map(function(q){return "<details class='reveal'
 $("galleryTrack").innerHTML=PHOTOS.concat(PHOTOS).map(function(p){return '<figure><img src="img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="eager" decoding="async"></figure>'}).join("");
 var track=$("galleryTrack");
 /* This photo strip is intentionally animated on desktop and mobile. */
-var galleryCycle=0,galleryLast=0;
-function measureGallery(){var first=track.children[0],repeat=track.children[PHOTOS.length];galleryCycle=first&&repeat?repeat.offsetLeft-first.offsetLeft:track.scrollWidth/2;if(galleryCycle>0)track.scrollLeft=galleryCycle;}
+var galleryCycle=0,galleryLast=0,galleryIsMobile=window.matchMedia("(max-width:760px)").matches;
+function measureGallery(){var first=track.children[0],repeat=track.children[PHOTOS.length];galleryCycle=first&&repeat?repeat.offsetLeft-first.offsetLeft:track.scrollWidth/2;if(galleryIsMobile&&galleryCycle>0)track.scrollLeft=galleryCycle;}
 function galleryTick(now){
-  if(!document.hidden){
+  if(!document.hidden&&galleryIsMobile){
     if(!galleryLast)galleryLast=now;
     var elapsed=Math.min(now-galleryLast,50);galleryLast=now;
     if(galleryCycle>0){track.scrollLeft-=elapsed*.025;if(track.scrollLeft<=0)track.scrollLeft+=galleryCycle;}
@@ -331,7 +337,7 @@ function galleryTick(now){
   requestAnimationFrame(galleryTick);
 }
 window.addEventListener("load",measureGallery);
-window.addEventListener("resize",measureGallery);
+window.addEventListener("resize",function(){galleryIsMobile=window.matchMedia("(max-width:760px)").matches;measureGallery();});
 document.addEventListener("visibilitychange",function(){galleryLast=0;if(!document.hidden)measureGallery();});
 measureGallery();requestAnimationFrame(galleryTick);
 var nav=$("navLinks"),toggle=$("menuToggle");toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"})});

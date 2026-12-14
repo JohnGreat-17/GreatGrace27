@@ -320,11 +320,11 @@ if(tier.events.indexOf("rec")!==-1)questions.splice(1,0,["How do I get from the 
 $("faqList").innerHTML=questions.map(function(q){return "<details class='reveal'><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("");
 $("galleryTrack").innerHTML=PHOTOS.concat(PHOTOS).map(function(p){return '<figure><img src="img/'+p[0]+'.jpg" alt="'+p[1]+'" loading="eager" decoding="async"></figure>'}).join("");
 var track=$("galleryTrack");
-var galleryReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* This photo strip is intentionally animated on desktop and mobile. */
 var galleryCycle=0,galleryLast=0;
 function measureGallery(){var first=track.children[0],repeat=track.children[PHOTOS.length];galleryCycle=first&&repeat?repeat.offsetLeft-first.offsetLeft:track.scrollWidth/2;if(galleryCycle>0)track.scrollLeft=galleryCycle;}
 function galleryTick(now){
-  if(!galleryReduced&&!document.hidden){
+  if(!document.hidden){
     if(!galleryLast)galleryLast=now;
     var elapsed=Math.min(now-galleryLast,50);galleryLast=now;
     if(galleryCycle>0){track.scrollLeft-=elapsed*.025;if(track.scrollLeft<=0)track.scrollLeft+=galleryCycle;}

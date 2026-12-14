@@ -122,3 +122,40 @@ function clean(value) {
 function output(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/**
+ * Optional owner-run helper: attempts to fill blank gift name/image/price cells
+ * from product-page metadata. Retailers may block automated requests; review
+ * every result before publishing. Run from the Apps Script editor.
+ */
+function refreshGiftProductDetails() {
+  const sheet=getOrCreateSheet_(CATALOGUE_SHEET,GIFT_HEADERS);
+  const rows=sheet.getDataRange().getValues();
+  let updated=0;
+  for(let i=1;i<rows.length;i++) {
+    const url=safeUrl_(rows[i][4]);
+    if(!url) continue;
+    try {
+      const response=UrlFetchApp.fetch(url,{muteHttpExceptions:true,followRedirects:true});
+      if(response.getResponseCode()<200||response.getResponseCode()>=400) continue;
+      const html=response.getContentText().slice(0,800000);
+      const title=readMeta_(html,"og:title")||readMeta_(html,"twitter:title")||readTitle_(html);
+      const image=readMeta_(html,"og:image")||readMeta_(html,"twitter:image");
+      const price=readMeta_(html,"product:price:amount")||readMeta_(html,"og:price:amount");
+      if(!rows[i][1]&&title) sheet.getRange(i+1,2).setValue(clean(decodeEntities_(title)));
+      if(!rows[i][5]&&safeUrl_(image)) sheet.getRange(i+1,6).setValue(safeUrl_(image));
+      if(!rows[i][6]&&price) sheet.getRange(i+1,7).setValue(clean(price));
+      if(title||image||price) updated++;
+    } catch(err) { console.warn("Product preview skipped: "+url+" "+err); }
+  }
+  return "Product metadata checked. Rows with metadata found: "+updated+". Review all details before publishing.";
+}
+function readMeta_(html,key) {
+  const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const a=new RegExp('<meta[^>]+(?:property|name)=["\\']'+escaped+'["\\'][^>]+content=["\\']([^"\\']*)["\\']','i');
+  const b=new RegExp('<meta[^>]+content=["\\']([^"\\']*)["\\'][^>]+(?:property|name)=["\\']'+escaped+'["\\']','i');
+  const m=html.match(a)||html.match(b);
+  return m?m[1]:"";
+}
+function readTitle_(html) { const m=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);return m?m[1]:""; }
+function decodeEntities_(s) { return String(s||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">"); }

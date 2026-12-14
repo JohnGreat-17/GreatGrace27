@@ -170,6 +170,29 @@
 @media(max-width:600px){.gg-music-player{right:12px;bottom:12px;gap:7px;padding:7px 9px 7px 12px}.gg-music-copy{max-width:112px}.gg-music-title{max-width:112px}.gg-music-player button{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.gg-music-player button{transition:none}}
 
+
+/* GreatGrace story slideshow: stable frame sizing and crossfade on every screen */
+.story-photo{position:relative;width:100%;max-width:520px;min-width:0;margin:0 auto}
+.story-photo:before{z-index:0;pointer-events:none}
+.story-slideshow{position:relative;z-index:1;width:100%;height:clamp(470px,48vw,620px);min-height:0;overflow:hidden;background:var(--paper);isolation:isolate}
+.story-slideshow img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:0;transform:scale(1.025);transition:opacity 1s ease,transform 5s ease}
+.story-slideshow img.active{opacity:1;transform:scale(1)}
+.story-copy{align-self:center;max-width:520px;width:100%;padding:10px 0}
+.story-grid{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(42px,6vw,92px);margin-top:58px}
+.story{padding-top:104px;padding-bottom:104px}
+@media(max-width:760px){
+ .story{padding-top:72px;padding-bottom:76px}
+ .story-grid{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}
+ .story-photo{width:calc(100% - 14px);max-width:520px}
+ .story-slideshow{height:clamp(340px,112vw,470px)}
+ .story-copy{padding:0;max-width:600px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .story-grid{gap:clamp(28px,4vw,48px)}
+ .story-slideshow{height:clamp(430px,52vw,560px)}
+}
+@media(prefers-reduced-motion:reduce){.story-slideshow img{transition:none;transform:none}}
+
 </style>
 </head>
 <body>
@@ -192,7 +215,7 @@
 <section class="section story" id="story"><div class="inner">
 <div class="center reveal"><p class="eyebrow section-kicker">A little about us</p><h2 class="section-title">Our Journey</h2></div>
 <div class="story-grid">
-<div class="story-photo reveal"><img class="story-slide active" src="img/greatgrace-wide.jpg" alt="John Great and Ivie Grace together at the Great Grace backdrop" loading="lazy"></div>
+<div class="story-photo reveal"><div class="story-slideshow" id="storySlideshow" aria-label="A slideshow of John Great and Ivie Grace"><img class="story-slide active" src="img/greatgrace-wide.jpg" alt="John Great and Ivie Grace together at the Great Grace backdrop" loading="eager" decoding="async"></div></div>
 <div class="story-copy reveal"><p class="serif">Ours is a story that began with friendship and has been shaped by time, faith and grace.</p><p>Our friendship goes back to 2014/15. Through the years, we have shared moments and experiences that have brought us to this beautiful chapter.</p><p>At the Kingdom Leadership Convention in 2025, we stood together before a backdrop bearing two words: <em>Great Grace</em> — a moment that has since become a special reminder of the grace woven through our journey.</p><p>Now, with grateful hearts, we look forward to all that lies ahead.</p><p><a class="button outline" href="our-story.html">Read our full story&nbsp; ↗</a></p><div class="story-verse">“But by the grace of God I am what I am.”<small>1 Corinthians 15:10</small></div></div></div></div></section>
 <section class="band"><p>“The Lord has done great things for us, and we are filled with joy.”</p><small>Psalm 126:3</small></section>
 <section class="section schedule" id="schedule"><div class="inner">
@@ -323,7 +346,38 @@ $("galleryNext").addEventListener("click",function(){moveGallery(1)});
 track.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();moveGallery(-1)}if(e.key==="ArrowRight"){e.preventDefault();moveGallery(1)}});
 var nav=$("navLinks"),toggle=$("menuToggle");toggle.addEventListener("click",function(){var open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"})});
 var target=Date.UTC(2027,1,27,10,0,0);function countdown(){var seconds=Math.max(0,Math.floor((target-Date.now())/1000));var units=[["days",Math.floor(seconds/86400)],["hours",Math.floor(seconds%86400/3600)],["minutes",Math.floor(seconds%3600/60)],["seconds",seconds%60]];$("countdown").innerHTML=units.map(function(u){return "<div><strong>"+u[1]+"</strong><span>"+u[0]+"</span></div>"}).join("")}countdown();setInterval(countdown,1000);
-var storyImages=["greatgrace-wide","hero-door","door-kick","church-laugh","angel","door-pair","door-cheer","car-smile","church-bow","door-stand","car-pair"];var storyStage=$("storySlideshow");if(storyStage){var storyIndex=0;window.setInterval(function(){var next=(storyIndex+1)%storyImages.length;var img=new Image();img.src="img/"+storyImages[next]+".jpg";img.onload=function(){var current=storyStage.querySelector("img.active");var slide=document.createElement("img");slide.src=img.src;slide.alt="John Great and Ivie Grace together";slide.className="story-slide";slide.loading="eager";storyStage.appendChild(slide);requestAnimationFrame(function(){slide.classList.add("active");if(current){current.classList.remove("active");window.setTimeout(function(){if(current.parentNode)current.parentNode.removeChild(current)},1200)}});storyIndex=next;};},4200);}
+
+var storyImages=["greatgrace-wide","hero-door","door-kick","church-laugh","angel","door-pair","door-cheer","car-smile","church-bow","door-stand","car-pair"];
+var storyStage=$("storySlideshow");
+if(storyStage){
+  var storyIndex=0,storyTimer=null,storyBusy=false;
+  var storyReducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showStorySlide(nextIndex){
+    if(storyBusy||!storyStage.isConnected)return;
+    storyBusy=true;
+    var image=new Image();
+    image.decoding="async";
+    image.onload=function(){
+      var current=storyStage.querySelector("img.active");
+      var slide=document.createElement("img");
+      slide.src=image.src;slide.alt="John Great and Ivie Grace together";
+      slide.className="story-slide";slide.loading="eager";
+      storyStage.appendChild(slide);
+      requestAnimationFrame(function(){
+        slide.classList.add("active");
+        if(current){current.classList.remove("active");window.setTimeout(function(){if(current.parentNode)current.parentNode.removeChild(current)},1100);}
+        storyIndex=nextIndex;storyBusy=false;
+      });
+    };
+    image.onerror=function(){storyBusy=false;};
+    image.src="img/"+storyImages[nextIndex]+".jpg";
+  }
+  function startStorySlideshow(){if(storyReducedMotion||storyTimer||document.hidden)return;storyTimer=window.setInterval(function(){showStorySlide((storyIndex+1)%storyImages.length)},4300);}
+  function stopStorySlideshow(){if(storyTimer){window.clearInterval(storyTimer);storyTimer=null;}}
+  if(!storyReducedMotion)startStorySlideshow();
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stopStorySlideshow();else startStorySlideshow();});
+}
+
 var video=$("heroVideo");
 video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute("muted","");video.setAttribute("playsinline","");video.setAttribute("webkit-playsinline","");video.setAttribute("autoplay","");video.setAttribute("loop","");
 var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;

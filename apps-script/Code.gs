@@ -152,8 +152,8 @@ function refreshGiftProductDetails() {
 }
 function readMeta_(html,key) {
   const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const a=new RegExp('<meta[^>]+(?:property|name)=["\\']'+escaped+'["\\'][^>]+content=["\\']([^"\\']*)["\\']','i');
-  const b=new RegExp('<meta[^>]+content=["\\']([^"\\']*)["\\'][^>]+(?:property|name)=["\\']'+escaped+'["\\']','i');
+  const a=new RegExp("<meta[^>]+(?:property|name)=[\"']"+escaped+"[\"'][^>]+content=[\"']([^\"']*)[\"']","i");
+  const b=new RegExp("<meta[^>]+content=[\"']([^\"']*)[\"'][^>]+(?:property|name)=[\"']"+escaped+"[\"']","i");
   const m=html.match(a)||html.match(b);
   return m?m[1]:"";
 }

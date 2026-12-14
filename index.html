@@ -193,6 +193,20 @@
 }
 @media(prefers-reduced-motion:reduce){.story-slideshow img{transition:none;transform:none}}
 
+
+/* Final frame alignment override: keep the slideshow image and gold frame the same height */
+.story-photo{height:clamp(470px,48vw,600px);width:100%;max-width:520px;min-width:0;align-self:center}
+.story-photo:before{inset:18px -18px -18px 18px;pointer-events:none;z-index:0}
+.story-photo .story-slideshow{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;z-index:1}
+.story-photo .story-slideshow img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block;object-fit:cover;object-position:center;opacity:0;transform:scale(1.025);transition:opacity 1s ease,transform 5s ease}
+.story-photo .story-slideshow img.active{opacity:1;transform:scale(1)}
+@media(max-width:760px){
+ .story-photo{height:clamp(340px,112vw,470px);width:calc(100% - 14px);max-width:520px}
+ .story-photo:before{inset:12px -12px -12px 12px}
+ .story-photo .story-slideshow{inset:0;height:100%}
+}
+@media(prefers-reduced-motion:reduce){.story-photo .story-slideshow img{transition:none;transform:none}}
+
 </style>
 </head>
 <body>

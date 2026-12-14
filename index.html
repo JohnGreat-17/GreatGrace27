@@ -214,12 +214,12 @@
 @media(prefers-reduced-motion:reduce){.story-photo .story-slideshow img{transition:none;transform:none}}
 
 
-/* Gallery track: one consistent, controllable marquee on desktop and mobile */
-.gallery-track{display:flex;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;animation:none!important;transform:none!important;padding:54px 24px 24px;}
+/* The two of us: continuous left-to-right photo marquee */
+.gallery-track{display:flex;width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:none;scroll-behavior:auto;animation:none!important;transform:none!important;padding:54px 24px 24px;gap:16px;will-change:scroll-position}
 .gallery-track::-webkit-scrollbar{display:none}
-.gallery-track figure{flex:0 0 autoscroll-snap-align:start;}
+.gallery-track figure{flex:0 0 auto;margin:0}
 .gallery-track img{display:block;height:100%;width:auto;max-width:80vw;object-fit:cover}
-@media(max-width:760px){.gallery-track{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:40px 20px 24px;gap:12px}.gallery-track figure{flex:0 0 min(82vw,360px);width:min(82vw,360px);height:clamp(270px,82vw,350px)scroll-snap-align:start;}.gallery-track img{width:100%;max-width:none;height:100%;object-fit:cover}}
+@media(max-width:760px){.gallery-track{width:100%;max-width:100%;overflow:hidden;padding:40px 20px 24px;gap:12px}.gallery-track figure{flex:0 0 min(82vw,360px);width:min(82vw,360px);height:clamp(270px,82vw,350px)}.gallery-track img{width:100%;max-width:none;height:100%;object-fit:cover}}
 @media(prefers-reduced-motion:reduce){.gallery-track{scroll-behavior:auto}}
 </style>
 </head>
@@ -321,12 +321,12 @@ $("galleryTrack").innerHTML=PHOTOS.concat(PHOTOS).map(function(p){return '<figur
 var track=$("galleryTrack");
 var galleryReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var galleryCycle=0,galleryLast=0;
-function measureGallery(){var first=track.children[0],repeat=track.children[PHOTOS.length];galleryCycle=first&&repeat?repeat.offsetLeft-first.offsetLeft:track.scrollWidth/2;}
+function measureGallery(){var first=track.children[0],repeat=track.children[PHOTOS.length];galleryCycle=first&&repeat?repeat.offsetLeft-first.offsetLeft:track.scrollWidth/2;if(galleryCycle>0)track.scrollLeft=galleryCycle;}
 function galleryTick(now){
   if(!galleryReduced&&!document.hidden){
     if(!galleryLast)galleryLast=now;
     var elapsed=Math.min(now-galleryLast,50);galleryLast=now;
-    if(galleryCycle>0){track.scrollLeft+=elapsed*.025;if(track.scrollLeft>=galleryCycle)track.scrollLeft-=galleryCycle;}
+    if(galleryCycle>0){track.scrollLeft-=elapsed*.025;if(track.scrollLeft<=0)track.scrollLeft+=galleryCycle;}
   }else galleryLast=0;
   requestAnimationFrame(galleryTick);
 }

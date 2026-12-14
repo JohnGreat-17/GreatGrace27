@@ -442,7 +442,7 @@ form.addEventListener("submit",async function(event){
     button.disabled=true;
     button.textContent="✓ Sent";
     error.style.color="var(--plum)";
-    error.textContent=reply==="Joyfully accepts"?"Your RSVP has been sent. John and Ivie can't wait to celebrate with you.":"Your RSVP has been sent. Thank you for responding."; 
+    error.textContent=reply==="Joyfully accepts"?"Your RSVP is in! 🎉 John and Ivie can't wait to celebrate with you!":"Your RSVP has been sent. Thank you for responding."; 
     if(reply==="Joyfully accepts")celebrateRsvp();
     $("thankYou").hidden=true;
   }catch(err){

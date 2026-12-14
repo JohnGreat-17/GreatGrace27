@@ -23,6 +23,17 @@
 .lightbox{position:fixed;z-index:100;inset:0;display:none;align-items:center;justify-content:center;padding:60px 22px 35px;background:rgba(22,18,22,.94);color:white}.lightbox.open{display:flex}.lightbox figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}.lightbox img{max-width:100%;max-height:calc(100vh - 135px);width:auto;height:auto;object-fit:contain}.lightbox figcaption{font:italic 17px var(--serif);text-align:center;color:#eee5d9}.lightbox button{position:absolute;border:1px solid #ffffff66;background:#ffffff12;color:white;cursor:pointer}.lightbox-close{right:22px;top:18px;width:42px;height:42px;border-radius:50%;font-size:25px}.lightbox-prev,.lightbox-next{top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:26px}.lightbox-prev{left:20px}.lightbox-next{right:20px}
 @media(max-width:760px){.site-nav{height:50px;padding:0 18px;margin-bottom:-62px}.hero{padding:132px 20px 54px}.gallery-wrap{width:calc(100% - 30px);padding:36px 0 70px}.filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;margin-bottom:24px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter-btn{white-space:nowrap;flex:0 0 auto;padding:10px 14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo-card{padding:5px 5px 10px}.photo-card:nth-child(3n+2){margin-top:0}.photo-card:nth-child(4n+2),.photo-card:nth-child(4n+3){margin-top:22px}.photo-card img{height:clamp(190px,62vw,310px)}.photo-card figcaption{font-size:13px;padding:8px 3px 0}.lightbox{padding:55px 12px 25px}.lightbox img{max-height:calc(100vh - 120px)}.lightbox-prev{left:8px}.lightbox-next{right:8px}.lightbox-prev,.lightbox-next{width:38px;height:38px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* GreatGrace’27 shared interior-page design system */
+.site-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 32px));height:54px;margin:0;padding:0 22px;background:rgba(255,253,248,.94);border:1px solid rgba(41,41,31,.08);border-radius:999px;box-shadow:0 8px 32px rgba(31,31,25,.09);backdrop-filter:blur(16px)}
+.brand{font-size:18px}.brand span{color:var(--mauve)}.nav-home{color:var(--ink);font-weight:600;transition:color .2s}.nav-home:hover{color:var(--olive-dark)}
+.hero{background:var(--plum);padding:154px 22px 76px}.eyebrow{color:#d8c39d}.hero h1 span{color:#d8c39d}
+.filter-btn{border-radius:999px;border-color:#c9c1b1;padding:10px 18px}.filter-btn:hover,.filter-btn[aria-pressed=true]{background:var(--olive-dark);border-color:var(--olive-dark);color:var(--white)}
+.photo-card{border-radius:3px;box-shadow:0 10px 30px rgba(41,41,31,.07);transition:transform .25s,box-shadow .25s}.photo-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(41,41,31,.12)}
+.button{border-radius:999px;background:var(--ink);border-color:var(--ink);color:var(--white)}.button:hover{background:var(--olive-dark);border-color:var(--olive-dark);color:var(--white)}
+.footer{background:var(--plum);padding:68px 20px 58px}.footer strong{font-size:clamp(30px,5vw,44px)}.footer p{color:#d8c39d}
+@media(max-width:760px){.site-nav{top:10px;height:50px;padding:0 17px}.hero{padding:126px 20px 58px}.gallery-wrap{padding-top:34px}}
+
 </style>
 </head>
 <body>

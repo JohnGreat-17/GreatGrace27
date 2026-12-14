@@ -229,9 +229,10 @@
  @keyframes gallery-drift-right{from{transform:translate3d(calc(-50% - 8px),0,0)}to{transform:translate3d(0,0,0)}}
 }
 
-/* Hero video framing: show the full source frame, with the poster filling any side space. */
+/* Hero video framing: fill the desktop hero while keeping the full frame on smaller screens. */
 .hero-media{background:#241722 url("img/proposal.jpg") center center / cover no-repeat}
-.hero-media video{object-fit:contain;object-position:center center}
+@media(min-width:761px){.hero-media video{object-fit:cover;object-position:center 42%;filter:none}}
+@media(max-width:760px){.hero-media video{object-fit:contain;object-position:center center;filter:none}}
 </style>
 </head>
 <body>

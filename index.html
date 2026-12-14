@@ -228,6 +228,10 @@
  .gallery-track{width:max-content;max-width:none;animation:gallery-drift-right 52s linear infinite!important;will-change:transform}
  @keyframes gallery-drift-right{from{transform:translate3d(calc(-50% - 8px),0,0)}to{transform:translate3d(0,0,0)}}
 }
+
+/* Hero video framing: show the full source frame, with the poster filling any side space. */
+.hero-media{background:#241722 url("img/proposal.jpg") center center / cover no-repeat}
+.hero-media video{object-fit:contain;object-position:center center}
 </style>
 </head>
 <body>

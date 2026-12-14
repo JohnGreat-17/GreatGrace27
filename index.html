@@ -434,7 +434,7 @@ form.addEventListener("submit",async function(event){
     button.disabled=true;
     button.textContent="✓ Sent";
     error.style.color="var(--plum)";
-    error.textContent=reply==="Yes, we'll be there!"?"Your RSVP has been sent. We're so happy you'll be celebrating with us!":"Your reply has been sent. Thank you for letting us know."; 
+    error.textContent=reply==="Yes, we'll be there!"?"You're on the list! 🎉 We're so happy you'll be celebrating with us!":"Your reply has been sent. Thank you for letting us know."; 
     if(reply==="Yes, we'll be there!")celebrateRsvp();
     $("thankYou").hidden=true;
   }catch(err){

@@ -28,7 +28,7 @@
 .rsvp{background:var(--ivory)}.rsvp-card{max-width:760px;margin:54px auto 0;padding:clamp(28px,5vw,58px);background:linear-gradient(145deg,#fffdf9 0%,#f8f0e9 55%,#f1e7e9 100%);border:1px solid #d9c5c4;border-radius:26px;box-shadow:0 22px 60px #3b26351a;position:relative;overflow:hidden}.rsvp-card:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--plum),var(--gold),var(--mauve))}.rsvp-card:after{content:"";position:absolute;right:-58px;top:-58px;width:170px;height:170px;border:1px solid #c9a96e55;border-radius:50%;pointer-events:none}.rsvp-form{position:relative;z-index:1}.rsvp-form{display:grid;gap:25px}.field label,.field legend{display:block;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);margin-bottom:9px}.field input[type=text],.field input[type=email],.field input[type=tel],.field textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #d4c2c7;background:#fffefa;padding:15px 17px;color:var(--ink);border-radius:12px;min-height:54px;font-size:17px;box-shadow:inset 0 1px 2px #3b263508}.field input[type=text]:focus,.field textarea:focus{border-color:var(--gold);background:#fff}.field textarea{resize:vertical;min-height:112px}.choices{display:flex;flex-wrap:wrap;gap:10px}.choices label{display:inline-flex;align-items:center;gap:9px;border:1px solid #d9cbd0;border-radius:999px;padding:12px 17px;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}.choices input{accent-color:var(--plum)}.choices label:has(input:checked){border-color:var(--gold);background:linear-gradient(135deg,#f5e9dc,#efe2e8);box-shadow:0 3px 12px #3b263510}.form-note{text-align:center;color:var(--muted);font-size:16px}.form-error{color:#a13c3c;min-height:1.4em;text-align:center}
 .rsvp-card{position:relative;isolation:isolate}
 .rsvp-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
-.rsvp-confetti-piece{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;opacity:0;animation:rsvp-confetti-fall 2.8s cubic-bezier(.15,.65,.35,1) forwards}
+.rsvp-confetti-piece{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;opacity:0;animation:rsvp-confetti-fall 3.4s cubic-bezier(.15,.65,.35,1) forwards}.rsvp-dancer{position:absolute;font-size:clamp(25px,4vw,38px);line-height:1;filter:drop-shadow(0 3px 5px #49313f30);animation:rsvp-dance 1s ease-in-out infinite alternate}.rsvp-dancer.one{left:5%;top:22%}.rsvp-dancer.two{right:5%;top:34%;animation-delay:.25s}.rsvp-dancer.three{left:10%;bottom:14%;animation-delay:.5s}@keyframes rsvp-dance{from{transform:translateY(-5px) rotate(-13deg) scale(.94)}to{transform:translateY(7px) rotate(13deg) scale(1.08)}}
 @keyframes rsvp-confetti-fall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),var(--fall),0) rotate(var(--spin))}}
 .form-error.rsvp-success{position:relative;color:var(--plum)!important;font:500 clamp(16px,2.3vw,19px)/1.6 var(--serif);padding:12px 8px;animation:rsvp-message-pop .65s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rsvp-message-pop{0%{opacity:0;transform:translateY(12px) scale(.96)}70%{opacity:1;transform:translateY(-2px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
@@ -388,18 +388,24 @@ function celebrateRsvp(){
   if(!confettiLayer||window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   confettiLayer.innerHTML="";
   var colours=["#c3a879","#49313f","#a7838b","#92947d","#f2dfb5","#e9b9c7"];
-  for(var i=0;i<54;i++){
+  for(var i=0;i<120;i++){
     var piece=document.createElement("span");
     piece.className="rsvp-confetti-piece";
     piece.style.left=(Math.random()*100)+"%";
     piece.style.backgroundColor=colours[i%colours.length];
-    piece.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
-    piece.style.setProperty("--fall",(180+Math.random()*360)+"px");
+    piece.style.setProperty("--drift",((Math.random()-.5)*260)+"px");
+    piece.style.setProperty("--fall",(220+Math.random()*520)+"px");
     piece.style.setProperty("--spin",((Math.random()-.5)*900)+"deg");
-    piece.style.animationDelay=(Math.random()*.45)+"s";
+    piece.style.animationDelay=(Math.random()*.8)+"s";
     confettiLayer.appendChild(piece);
   }
-  window.setTimeout(function(){if(confettiLayer)confettiLayer.innerHTML="";},3600);
+  [["💃","one"],["🕺","two"],["🥳","three"]].forEach(function(item){
+    var dancer=document.createElement("span");
+    dancer.className="rsvp-dancer "+item[1];
+    dancer.textContent=item[0];
+    confettiLayer.appendChild(dancer);
+  });
+  window.setTimeout(function(){if(confettiLayer)confettiLayer.innerHTML="";},4400);
 }
 function resetRsvpButton(){
   if(!sentState)return;
@@ -442,7 +448,7 @@ form.addEventListener("submit",async function(event){
     button.disabled=true;
     button.textContent="✓ Sent";
     error.style.color="var(--plum)";
-    error.textContent=reply==="Joyfully accepts"?"Your RSVP is in! 🎉 John and Ivie can't wait to celebrate with you!":"Your RSVP has been sent. Thank you for responding."; 
+    error.textContent=reply==="Joyfully accepts"?"You're on the list! 🎉 We're so happy you'll be celebrating with us!":"Your RSVP has been sent. Thank you for responding."; 
     if(reply==="Joyfully accepts")celebrateRsvp();
     $("thankYou").hidden=true;
   }catch(err){

@@ -49,7 +49,11 @@ function doPost(e) {
 function setupGiftRegistry() {
   getOrCreateSheet_(CATALOGUE_SHEET,GIFT_HEADERS);
   getOrCreateSheet_(RECORDS_SHEET,RECORD_HEADERS);
-  return "Gift Catalogue and Gift Records are ready.";
+  // Install one authorised edit trigger so product links can be enriched automatically.
+  const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
+  const exists=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="giftCatalogueOnEdit");
+  if(!exists) ScriptApp.newTrigger("giftCatalogueOnEdit").forSpreadsheet(ss).onEdit().create();
+  return "Gift tabs are ready and automatic product-link lookup is enabled.";
 }
 
 /** Public guests can only receive rows whose Published value is TRUE. */
@@ -124,32 +128,68 @@ function output(data) {
 }
 
 /**
- * Optional owner-run helper: attempts to fill blank gift name/image/price cells
- * from product-page metadata. Retailers may block automated requests; review
- * every result before publishing. Run from the Apps Script editor.
+ * Installable edit trigger: when a product URL is entered/changed in column E,
+ * try to fill only blank product metadata fields. User-entered values are preserved.
  */
+function giftCatalogueOnEdit(e) {
+  if(!e || !e.range) return;
+  const sheet=e.range.getSheet();
+  if(sheet.getName()!==CATALOGUE_SHEET || e.range.getRow()<2) return;
+  const firstCol=e.range.getColumn(),lastCol=e.range.getLastColumn();
+  if(firstCol>5 || lastCol<5) return;
+  enrichGiftRow_(sheet,e.range.getRow());
+}
+
+/** Run manually once to process existing product links, including rows added before trigger setup. */
 function refreshGiftProductDetails() {
   const sheet=getOrCreateSheet_(CATALOGUE_SHEET,GIFT_HEADERS);
-  const rows=sheet.getDataRange().getValues();
-  let updated=0;
-  for(let i=1;i<rows.length;i++) {
-    const url=safeUrl_(rows[i][4]);
-    if(!url) continue;
-    try {
-      const response=UrlFetchApp.fetch(url,{muteHttpExceptions:true,followRedirects:true});
-      if(response.getResponseCode()<200||response.getResponseCode()>=400) continue;
-      const html=response.getContentText().slice(0,800000);
-      const title=readMeta_(html,"og:title")||readMeta_(html,"twitter:title")||readTitle_(html);
-      const image=readMeta_(html,"og:image")||readMeta_(html,"twitter:image");
-      const price=readMeta_(html,"product:price:amount")||readMeta_(html,"og:price:amount");
-      if(!rows[i][1]&&title) sheet.getRange(i+1,2).setValue(clean(decodeEntities_(title)));
-      if(!rows[i][5]&&safeUrl_(image)) sheet.getRange(i+1,6).setValue(safeUrl_(image));
-      if(!rows[i][6]&&price) sheet.getRange(i+1,7).setValue(clean(price));
-      if(title||image||price) updated++;
-    } catch(err) { console.warn("Product preview skipped: "+url+" "+err); }
+  const last=sheet.getLastRow();
+  let updated=0,skipped=0;
+  for(let row=2;row<=last;row++) {
+    if(enrichGiftRow_(sheet,row)) updated++; else skipped++;
   }
-  return "Product metadata checked. Rows with metadata found: "+updated+". Review all details before publishing.";
+  return "Product links checked. Rows enriched: "+updated+". Rows skipped or unchanged: "+skipped+". Review details and set Published to TRUE when ready.";
 }
+
+function enrichGiftRow_(sheet,row) {
+  const values=sheet.getRange(row,1,1,GIFT_HEADERS.length).getValues()[0];
+  const url=safeUrl_(values[4]);
+  if(!url) return false;
+  try {
+    const response=UrlFetchApp.fetch(url,{muteHttpExceptions:true,followRedirects:true,headers:{"User-Agent":"Mozilla/5.0"}});
+    if(response.getResponseCode()<200||response.getResponseCode()>=400) return false;
+    const html=response.getContentText().slice(0,1000000);
+    const title=readMeta_(html,"og:title")||readMeta_(html,"twitter:title")||readTitle_(html);
+    const image=absoluteUrl_(readMeta_(html,"og:image")||readMeta_(html,"twitter:image"),url);
+    const description=readMeta_(html,"og:description")||readMeta_(html,"description")||readMeta_(html,"twitter:description");
+    const price=readMeta_(html,"product:price:amount")||readMeta_(html,"og:price:amount")||readMeta_(html,"twitter:data1");
+    const currency=readMeta_(html,"product:price:currency")||readMeta_(html,"og:price:currency");
+    let changed=false;
+    // Keep the guest's own name/category; only populate blank fields.
+    if(!values[1]&&title) {sheet.getRange(row,2).setValue(clean(decodeEntities_(title)));changed=true;}
+    if(!values[3]&&description) {sheet.getRange(row,4).setValue(clean(decodeEntities_(description)));changed=true;}
+    if(!values[5]&&image) {sheet.getRange(row,6).setValue(image);changed=true;}
+    if(!values[6]&&price) {sheet.getRange(row,7).setValue(clean(price));changed=true;}
+    if(!values[7]&&currency) {sheet.getRange(row,8).setValue(clean(currency).toUpperCase());changed=true;}
+    if(!values[9]) {sheet.getRange(row,10).setValue(new Date());changed=true;}
+    sheet.getRange(row,11).setValue(new Date());
+    return changed;
+  } catch(err) {
+    console.warn("Product metadata lookup failed for "+url+": "+err);
+    return false;
+  }
+}
+
+function absoluteUrl_(value,base) {
+  const s=String(value||"").trim();
+  if(!s) return "";
+  if(/^https?:\/\//i.test(s)) return s;
+  const origin=String(base).match(/^(https?:\/\/[^/]+)/i);
+  if(s.indexOf("//")===0) return "https:"+s;
+  if(s.charAt(0)==="/" && origin) return origin[1]+s;
+  return "";
+}
+
 function readMeta_(html,key) {
   const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const a=new RegExp("<meta[^>]+(?:property|name)=[\"']"+escaped+"[\"'][^>]+content=[\"']([^\"']*)[\"']","i");

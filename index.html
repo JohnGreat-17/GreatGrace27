@@ -272,7 +272,7 @@
 <footer class="closing"><h2>John Great <span>&</span> Ivie Grace</h2><p class="tag">#GreatGrace27</p><p class="foot-date" id="footerDate">26 — 27 February 2027 · Lagos, Nigeria</p></footer>
 <div class="gg-music-player" id="ggMusicPlayer" role="group" aria-label="Wedding soundtrack" hidden>
   <div class="gg-music-copy">
-    <span class="gg-music-label">Our soundtrack</span>
+    <span class="gg-music-label">Feel Our Joy</span>
     <span class="gg-music-title" id="ggMusicTitle">A song for us</span>
   </div>
   <button type="button" id="ggMusicPlay" aria-label="Play soundtrack" title="Play soundtrack">▶</button>
@@ -413,7 +413,7 @@ if(musicPlayer&&musicAudio&&weddingPlaylist.length){
   try{musicMuted=localStorage.getItem("gg-music-muted")==="true"}catch(e){}
   musicAudio.muted=musicMuted;
   musicPlayer.hidden=false;
-  function showMusicTrack(){musicTitle.textContent=weddingPlaylist[musicIndex].title||"Our soundtrack";musicPlay.textContent=musicAudio.paused?"▶":"Ⅱ";musicPlay.setAttribute("aria-label",musicAudio.paused?"Play soundtrack":"Pause soundtrack");musicMute.textContent=musicAudio.muted?"♪̸":"♫";musicMute.setAttribute("aria-label",musicAudio.muted?"Unmute soundtrack":"Mute soundtrack");}
+  function showMusicTrack(){musicTitle.textContent=weddingPlaylist[musicIndex].title||"Feel Our Joy";musicPlay.textContent=musicAudio.paused?"▶":"Ⅱ";musicPlay.setAttribute("aria-label",musicAudio.paused?"Play soundtrack":"Pause soundtrack");musicMute.textContent=musicAudio.muted?"♪̸":"♫";musicMute.setAttribute("aria-label",musicAudio.muted?"Unmute soundtrack":"Mute soundtrack");}
   function loadMusicTrack(index,autoplay){musicIndex=(index+weddingPlaylist.length)%weddingPlaylist.length;musicAudio.src=weddingPlaylist[musicIndex].src;showMusicTrack();if(autoplay){var attempt=musicAudio.play();if(attempt&&attempt.catch)attempt.catch(function(){showMusicTrack()});}}
   function startMusicFromGesture(){if(musicStarted||musicMuted)return;musicStarted=true;if(!musicAudio.src)loadMusicTrack(musicIndex,false);var attempt=musicAudio.play();if(attempt&&attempt.catch)attempt.catch(function(){musicStarted=false;showMusicTrack()});}
   musicPlay.addEventListener("click",function(){if(musicAudio.paused){if(!musicAudio.src)loadMusicTrack(musicIndex,false);musicStarted=true;var attempt=musicAudio.play();if(attempt&&attempt.catch)attempt.catch(function(){showMusicTrack()})}else{musicAudio.pause()}showMusicTrack()});

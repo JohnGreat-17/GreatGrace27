@@ -72,7 +72,12 @@ var grid=document.getElementById("galleryGrid"),filterWrap=document.getElementBy
 var lightbox=document.getElementById("lightbox"),lightboxImage=document.getElementById("lightboxImage"),lightboxCaption=document.getElementById("lightboxCaption");
 function matches(photo){if(active==="all")return true;if(active==="2024"||active==="2025"||active==="2026")return String(photo.year)===active;if(active==="prewedding")return photo.collection==="prewedding";if(active==="court")return photo.collection==="court";return photo.collection==="moments"}
 function renderFilters(){
- filterWrap.innerHTML=filters.map(function(f){var count=f.id==="all"?PHOTOS.length:PHOTOS.filter(function(p){if(f.id==="2024"||f.id==="2025"||f.id==="2026")return String(p.year)===f.id;return p.collection===f.id}).length;return '<button class="filter-btn" type="button" data-filter="'+f.id+'" aria-pressed="'+(active===f.id)+'">'+f.label+' <span class="count">'+count+'</span></button>'}).join("");
+ var available=filters.filter(function(f){
+  if(f.id==="all")return true;
+  if(f.id==="2024"||f.id==="2025"||f.id==="2026")return PHOTOS.some(function(p){return String(p.year)===f.id});
+  return PHOTOS.some(function(p){return p.collection===f.id});
+ });
+ filterWrap.innerHTML=available.map(function(f){var count=f.id==="all"?PHOTOS.length:PHOTOS.filter(function(p){if(f.id==="2024"||f.id==="2025"||f.id==="2026")return String(p.year)===f.id;return p.collection===f.id}).length;return '<button class="filter-btn" type="button" data-filter="'+f.id+'" aria-pressed="'+(active===f.id)+'">'+f.label+' <span class="count">'+count+'</span></button>'}).join("");
  filterWrap.querySelectorAll("button").forEach(function(button){button.addEventListener("click",function(){active=button.dataset.filter;renderFilters();renderPhotos()})});
 }
 function renderPhotos(){

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#49313f">
+<meta name="description" content="Meet the friends and family standing with us on our wedding day. Get to know our GreatGrace’27 bridal party.">
+<title>Our Bridal Party — John Great &amp; Ivie Grace | GreatGrace’27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#92947d;--olive-dark:#747761;--ivory:#f5f1e8;--paper:#ebe5d8;--ink:#29291f;--muted:#6c6b5e;--gold:#c3a879;--mauve:#a7838b;--plum:#49313f;--white:#fffdf8;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}
+.topbar{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 32px));height:54px;margin:0;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,253,248,.94);border:1px solid rgba(41,41,31,.08);border-radius:999px;box-shadow:0 8px 32px rgba(31,31,25,.09);backdrop-filter:blur(16px)}
+.brand{font:500 18px var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--mauve)}.back{font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.hero{background:var(--plum);color:var(--ivory);text-align:center;padding:142px 22px 78px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c39d;font-weight:600}.hero h1{font:400 clamp(45px,7vw,76px)/1.1 var(--serif);margin:16px 0 12px}.hero h1 span{font-style:italic;color:#d8c39d}.hero p:last-child{max-width:640px;margin:0 auto;color:#f0e9e2;font-size:15px}
+.content{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:66px 0 90px}.intro{text-align:center;max-width:720px;margin:0 auto 46px}.intro h2{font:400 clamp(30px,4vw,42px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}.intro p{color:var(--muted);margin:0}
+.party-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.person-card{background:var(--white);border:1px solid #e3ddcf;box-shadow:0 10px 30px rgba(41,41,31,.055);min-width:0}
+.portrait{position:relative;aspect-ratio:4/4.7;background:linear-gradient(145deg,#e8dfd2,#c9c1b0);overflow:hidden;display:grid;place-items:center}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.portrait-placeholder{font:400 clamp(52px,7vw,82px)/1 var(--serif);color:rgba(73,49,63,.62);letter-spacing:.04em}
+.card-body{padding:22px 22px 24px}.role{display:inline-block;color:var(--olive-dark);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.person-name{font:400 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}
+.meta{display:grid;gap:7px;padding:13px 0;border-top:1px solid #e9e2d5;border-bottom:1px solid #e9e2d5}
+.meta p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.meta strong{color:var(--ink);font-weight:600}
+.read-more{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:0;border:0;border-bottom:1px solid var(--gold);background:none;color:var(--plum);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding-bottom:5px}
+.story-detail{margin-top:16px;padding:16px 0 0;border-top:1px solid #e9e2d5;color:#565448;font-size:13px;line-height:1.85}
+.story-detail p{margin:0 0 14px}.story-detail p:last-child{margin-bottom:0}
+.empty-note{max-width:720px;margin:36px auto 0;text-align:center;color:var(--muted);font:italic 17px var(--serif)}
+.back-home{text-align:center;margin-top:54px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--white);text-decoration:none;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:600;transition:background .2s,color .2s}.button:hover{background:var(--olive-dark);border-color:var(--olive-dark);color:white}
+.footer{background:var(--plum);color:var(--ivory);text-align:center;padding:62px 20px 54px}.footer strong{font:400 clamp(30px,5vw,44px) var(--serif)}.footer p{margin:9px 0 0;color:#d8c39d;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:900px){.party-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card-body{padding:19px}}
+@media(max-width:600px){.topbar{top:10px;height:50px;padding:0 16px}.brand{font-size:16px}.back{font-size:9px}.hero{padding:112px 20px 58px}.content{width:calc(100% - 32px);padding:46px 0 68px}.intro{margin-bottom:32px}.party-grid{grid-template-columns:1fr;gap:18px}.person-card{display:grid;grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr)}.portrait{height:100%;min-height:220px;aspect-ratio:auto}.card-body{padding:17px 15px}.person-name{font-size:23px}.meta p{font-size:11px}.read-more{font-size:9px;margin-top:13px}.story-detail{font-size:12px}.footer{padding:50px 18px}}
+@media(max-width:390px){.person-card{grid-template-columns:105px minmax(0,1fr)}.portrait{min-height:210px}.card-body{padding:14px 12px}.person-name{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Bridal party navigation"><a class="brand" href="index.html">Great<span>Grace</span>’27</a><a class="back" href="index.html">← Back to our website</a></nav>
+<header class="hero"><p class="eyebrow">The people beside us</p><h1>Meet Our <span>Bridal Party</span></h1><p>These are some of the wonderful people who have been part of our journey and will be standing beside us as we begin this beautiful new chapter.</p></header>
+<main class="content">
+  <div class="intro"><h2>Get to know our people</h2><p>Every friendship has a story. We'd love for you to meet the people sharing this special moment with us.</p></div>
+  <section class="party-grid" id="partyGrid" aria-label="Our bridal party">
+    <article class="person-card">
+      <div class="portrait"><div class="portrait-placeholder" aria-hidden="true">OA</div></div>
+      <div class="card-body">
+        <span class="role">Bridesmaid</span>
+        <h2 class="person-name">Ololade Alabi</h2>
+        <div class="meta">
+          <p><strong>Status:</strong> Jesus take the wheellllllllllllllllll</p>
+          <p><strong>What I do:</strong> Communications and Operations</p>
+        </div>
+        <button class="read-more" type="button" aria-expanded="false" aria-controls="ololade-story" data-read-more>Read her story <span aria-hidden="true">＋</span></button>
+        <div class="story-detail" id="ololade-story" hidden>
+          <p>Before I begin, I just want to say that I'm super excited to write this! 🤗🤗</p>
+          <p>I met Ivie in secondary school, FGCIK, in JSS 1. She was my seat partner, and we were also in the same hostel, so we clicked pretty quickly and became buddies. She's such a sweet baby girl! I love her drive, her soft aura, and, most importantly, her love for God.</p>
+          <p>I met the groom a little later, in JSS 3, through Ivie, of course. 😌 He's that cool, calm senior who loves Jesus. I also really loved the dynamics of his friendship with Ivie. He literally fathered her, and I remember teasing her a couple of times about being his babe. 😹😹</p>
+          <p>Well, I'm just so glad that I'm alive to witness this GREAT union! 😌❤️</p>
+          <p>My prayer is that God will continually preserve this union and that the Lord Himself will remain the anchor of this marriage. May He bless you with beautiful seeds who will serve Him wholeheartedly and take His name to the nations. I pray for unending joy, abundant provisions, ease, and the grace to continually carry out Kingdom agendas together.</p>
+          <p>May your home be a testimony of God's goodness and faithfulness, in Jesus' name. Amen!!!!!! ❤️</p>
+        </div>
+      </div>
+    </article>
+  </section>
+  <p class="empty-note">More of our favourite people will be added here soon. Check back as we introduce the rest of the bridal party.</p>
+  <div class="back-home"><a class="button" href="index.html">Back to GreatGrace’27</a></div>
+</main>
+<footer class="footer"><strong>John Great &amp; Ivie Grace</strong><p>#GreatGrace27 · 26 — 27 February 2027</p></footer>
+<script>
+(function(){
+  "use strict";
+  document.querySelectorAll("[data-read-more]").forEach(function(button){
+    button.addEventListener("click",function(){
+      var panel=document.getElementById(button.getAttribute("aria-controls"));
+      var expanded=button.getAttribute("aria-expanded")==="true";
+      button.setAttribute("aria-expanded",String(!expanded));
+      panel.hidden=expanded;
+      button.querySelector("span").textContent=expanded?"＋":"－";
+      button.firstChild.textContent=expanded?"Read her story ":"Close story ";
+    });
+  });
+})();
+</script>
+</body>
+</html>

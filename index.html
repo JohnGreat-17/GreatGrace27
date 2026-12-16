@@ -232,6 +232,38 @@
 .hero-media{background:#241722 url("img/proposal.jpg") center center / cover no-repeat}
 @media(min-width:761px){.hero-media video{object-fit:cover;object-position:center 42%;filter:none}}
 @media(max-width:760px){.hero-media video{object-fit:contain;object-position:center center;filter:none}}
+
+/* Bridal party preview: decorative entrance effects only */
+#bridal-party-preview .bridal-party-typing .bridal-party-char{
+  display:inline-block;
+  opacity:0;
+  animation:ggBridalTypeIn .32s ease forwards;
+  animation-delay:var(--gg-char-delay,0ms);
+}
+#bridal-party-preview .bridal-party-cursor{
+  display:inline-block;
+  width:2px;
+  height:.86em;
+  margin-left:.12em;
+  vertical-align:-.04em;
+  background:currentColor;
+  animation:ggBridalCursor 1s steps(2,end) infinite;
+}
+#bridal-party-preview.is-animated .section-intro,
+#bridal-party-preview.is-animated .button{
+  animation:ggBridalSoftReveal .75s ease both;
+}
+#bridal-party-preview.is-animated .section-intro{animation-delay:.95s}
+#bridal-party-preview.is-animated .button{animation-delay:1.15s}
+@keyframes ggBridalTypeIn{from{opacity:0;transform:translateY(.18em)}to{opacity:1;transform:translateY(0)}}
+@keyframes ggBridalCursor{50%{opacity:0}}
+@keyframes ggBridalSoftReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  #bridal-party-preview .bridal-party-typing .bridal-party-char{opacity:1;animation:none}
+  #bridal-party-preview .bridal-party-cursor{display:none}
+  #bridal-party-preview.is-animated .section-intro,
+  #bridal-party-preview.is-animated .button{animation:none;opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -575,5 +607,43 @@ if(musicPlayer&&musicAudio&&musicPlay&&musicMute&&weddingPlaylist.length){
 
 
 
+
+<script>
+(function(){
+  var section=document.getElementById("bridal-party-preview");
+  if(!section)return;
+  var heading=section.querySelector(".section-title");
+  if(!heading)return;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animateSection(){
+    if(section.classList.contains("is-animated"))return;
+    section.classList.add("is-animated");
+    if(reduced)return;
+    var original=heading.textContent;
+    heading.setAttribute("aria-label",original);
+    heading.classList.add("bridal-party-typing");
+    heading.textContent="";
+    Array.from(original).forEach(function(character,index){
+      var span=document.createElement("span");
+      span.className="bridal-party-char";
+      span.style.setProperty("--gg-char-delay",(index*38)+"ms");
+      span.setAttribute("aria-hidden","true");
+      span.textContent=character===" "?"\u00a0":character;
+      heading.appendChild(span);
+    });
+    var cursor=document.createElement("span");
+    cursor.className="bridal-party-cursor";
+    cursor.setAttribute("aria-hidden","true");
+    heading.appendChild(cursor);
+  }
+  if(!("IntersectionObserver" in window)){animateSection();return;}
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){animateSection();observer.disconnect();}
+    });
+  },{threshold:.35});
+  observer.observe(section);
+})();
+</script>
 </body>
 </html>

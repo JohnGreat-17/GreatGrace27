@@ -85,7 +85,14 @@ body.photo-open{overflow:hidden}
 <header class="hero"><p class="eyebrow">The people beside us</p><h1>Meet Our <span>Bridal Party</span></h1><p>These are some of the wonderful people who have been part of our journey and will be standing beside us as we begin this beautiful new chapter.</p></header>
 <main class="content">
   <div class="intro"><h2>Get to know our people</h2><p>Every friendship has a story. We'd love for you to meet the people sharing this special moment with us.</p></div>
-  <div class="party-filters" role="group" aria-label="Filter bridal party by side">\n    <button class="party-filter" type="button" data-filter="all" aria-pressed="true">Everyone</button>\n    <button class="party-filter" type="button" data-filter="bride" aria-pressed="false">Bride’s Side</button>\n    <button class="party-filter" type="button" data-filter="groom" aria-pressed="false">Groom’s Side</button>\n    <button class="party-filter" type="button" data-filter="special" aria-pressed="false">Special Roles</button>\n  </div>\n  <p class="filter-empty" id="filterEmpty" hidden>No one has been added to this group just yet.</p>\n  <section class="party-grid" id="partyGrid" aria-label="Our bridal party">
+  <div class="party-filters" role="group" aria-label="Filter bridal party by side">
+    <button class="party-filter" type="button" data-filter="all" aria-pressed="true">Everyone</button>
+    <button class="party-filter" type="button" data-filter="bride" aria-pressed="false">Bride’s Side</button>
+    <button class="party-filter" type="button" data-filter="groom" aria-pressed="false">Groom’s Side</button>
+    <button class="party-filter" type="button" data-filter="special" aria-pressed="false">Special Roles</button>
+  </div>
+  <p class="filter-empty" id="filterEmpty" hidden>No one has been added to this group just yet.</p>
+  <section class="party-grid" id="partyGrid" aria-label="Our bridal party">
     <article class="person-card" data-side="bride">
       <button class="portrait portrait-trigger" type="button" data-open-profile aria-label="Read Ololade Alabi’s bridal party profile"><img src="assets/images/bridal-party/ololade-alabi.jpg" alt="Ololade Alabi, bridesmaid" loading="lazy" decoding="async"></button>
       <div class="card-body">
@@ -192,7 +199,23 @@ body.photo-open{overflow:hidden}
     document.body.classList.remove("modal-open");
     if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus();
   }
-  var filterButtons=document.querySelectorAll("[data-filter]");\n  var partyCards=document.querySelectorAll(".person-card");\n  var filterEmpty=document.getElementById("filterEmpty");\n  filterButtons.forEach(function(button){\n    button.addEventListener("click",function(){\n      var selected=button.getAttribute("data-filter");\n      var visibleCount=0;\n      filterButtons.forEach(function(item){item.setAttribute("aria-pressed",item===button?"true":"false")});\n      partyCards.forEach(function(card){\n        var visible=selected==="all"||card.getAttribute("data-side")===selected;\n        card.hidden=!visible;\n        if(visible)visibleCount++;\n      });\n      filterEmpty.hidden=visibleCount>0;\n    });\n  });\n  document.querySelectorAll(".person-card").forEach(function(card){
+  var filterButtons=document.querySelectorAll("[data-filter]");
+  var partyCards=document.querySelectorAll(".person-card");
+  var filterEmpty=document.getElementById("filterEmpty");
+  filterButtons.forEach(function(button){
+    button.addEventListener("click",function(){
+      var selected=button.getAttribute("data-filter");
+      var visibleCount=0;
+      filterButtons.forEach(function(item){item.setAttribute("aria-pressed",item===button?"true":"false")});
+      partyCards.forEach(function(card){
+        var visible=selected==="all"||card.getAttribute("data-side")===selected;
+        card.hidden=!visible;
+        if(visible)visibleCount++;
+      });
+      filterEmpty.hidden=visibleCount>0;
+    });
+  });
+  document.querySelectorAll(".person-card").forEach(function(card){
     var imageButton=card.querySelector("[data-open-profile]");
     var readButton=card.querySelector("[data-read-more]");
     if(imageButton)imageButton.addEventListener("click",function(){openPhoto(card,imageButton)});

@@ -16,6 +16,7 @@
 .brand{font:500 18px var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--mauve)}.back{font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .hero{background:var(--plum);color:var(--ivory);text-align:center;padding:142px 22px 78px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c39d;font-weight:600}.hero h1{font:400 clamp(45px,7vw,76px)/1.1 var(--serif);margin:16px 0 12px}.hero h1 span{font-style:italic;color:#d8c39d}.hero p:last-child{max-width:680px;margin:0 auto;color:#f0e9e2;font-size:17px;line-height:1.8}
 .content{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:66px 0 90px}.intro{text-align:center;max-width:720px;margin:0 auto 46px}.intro h2{font:400 clamp(30px,4vw,42px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}.intro p{color:var(--muted);margin:0;font-size:17px;line-height:1.8}
+.party-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 auto 30px}.party-filter{border:1px solid #d9d0c0;border-radius:999px;background:transparent;color:var(--plum);padding:9px 17px;font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.party-filter:hover,.party-filter[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--white)}.party-filter:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.filter-empty{margin:24px auto;text-align:center;color:var(--muted);font:italic 17px var(--serif)}
 .party-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;align-items:start;width:100%;max-width:1120px;margin:0 auto;justify-content:start}
 @media(min-width:681px){.person-card{display:block;min-width:0}.person-card .portrait{width:100%;height:auto;min-height:0;aspect-ratio:4/3}.person-card .card-body{padding:17px 17px 19px}.person-card .role{font-size:10px;margin-bottom:6px}.person-card .person-name{font-size:clamp(20px,1.7vw,25px);margin-bottom:9px}.person-card .meta{gap:5px;padding:10px 0}.person-card .meta p{font-size:13px;line-height:1.5}.person-card .read-more{margin-top:12px;font-size:9px}.person-card .story-detail{font-size:15px;line-height:1.75}}
 .person-card{background:var(--white);border:1px solid #e3ddcf;box-shadow:0 10px 30px rgba(41,41,31,.055);min-width:0}
@@ -84,8 +85,8 @@ body.photo-open{overflow:hidden}
 <header class="hero"><p class="eyebrow">The people beside us</p><h1>Meet Our <span>Bridal Party</span></h1><p>These are some of the wonderful people who have been part of our journey and will be standing beside us as we begin this beautiful new chapter.</p></header>
 <main class="content">
   <div class="intro"><h2>Get to know our people</h2><p>Every friendship has a story. We'd love for you to meet the people sharing this special moment with us.</p></div>
-  <section class="party-grid" id="partyGrid" aria-label="Our bridal party">
-    <article class="person-card">
+  <div class="party-filters" role="group" aria-label="Filter bridal party by side">\n    <button class="party-filter" type="button" data-filter="all" aria-pressed="true">Everyone</button>\n    <button class="party-filter" type="button" data-filter="bride" aria-pressed="false">Bride’s Side</button>\n    <button class="party-filter" type="button" data-filter="groom" aria-pressed="false">Groom’s Side</button>\n    <button class="party-filter" type="button" data-filter="special" aria-pressed="false">Special Roles</button>\n  </div>\n  <p class="filter-empty" id="filterEmpty" hidden>No one has been added to this group just yet.</p>\n  <section class="party-grid" id="partyGrid" aria-label="Our bridal party">
+    <article class="person-card" data-side="bride">
       <button class="portrait portrait-trigger" type="button" data-open-profile aria-label="Read Ololade Alabi’s bridal party profile"><img src="assets/images/bridal-party/ololade-alabi.jpg" alt="Ololade Alabi, bridesmaid" loading="lazy" decoding="async"></button>
       <div class="card-body">
         <span class="role">Bridesmaid</span>
@@ -191,7 +192,7 @@ body.photo-open{overflow:hidden}
     document.body.classList.remove("modal-open");
     if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus();
   }
-  document.querySelectorAll(".person-card").forEach(function(card){
+  var filterButtons=document.querySelectorAll("[data-filter]");\n  var partyCards=document.querySelectorAll(".person-card");\n  var filterEmpty=document.getElementById("filterEmpty");\n  filterButtons.forEach(function(button){\n    button.addEventListener("click",function(){\n      var selected=button.getAttribute("data-filter");\n      var visibleCount=0;\n      filterButtons.forEach(function(item){item.setAttribute("aria-pressed",item===button?"true":"false")});\n      partyCards.forEach(function(card){\n        var visible=selected==="all"||card.getAttribute("data-side")===selected;\n        card.hidden=!visible;\n        if(visible)visibleCount++;\n      });\n      filterEmpty.hidden=visibleCount>0;\n    });\n  });\n  document.querySelectorAll(".person-card").forEach(function(card){
     var imageButton=card.querySelector("[data-open-profile]");
     var readButton=card.querySelector("[data-read-more]");
     if(imageButton)imageButton.addEventListener("click",function(){openPhoto(card,imageButton)});

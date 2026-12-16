@@ -233,45 +233,60 @@
 @media(min-width:761px){.hero-media video{object-fit:cover;object-position:center 42%;filter:none}}
 @media(max-width:760px){.hero-media video{object-fit:contain;object-position:center center;filter:none}}
 
-/* Bridal party preview: repeatable typing and ambient light effects */
+/* Bridal party preview: repeatable typing with a soft orbital atmosphere */
 #bridal-party-preview{position:relative;isolation:isolate}
 #bridal-party-preview>.inner{position:relative;z-index:2}
 #bridal-party-preview .gg-bridal-atmosphere{
   position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
 }
-#bridal-party-preview .gg-bridal-beam{
-  position:absolute;inset:-45% auto -45% -45%;width:38%;
-  background:linear-gradient(105deg,transparent,rgba(255,255,255,.10),rgba(195,168,121,.12),transparent);
-  transform:skewX(-18deg);filter:blur(12px);
-  animation:ggBridalBeam 10s ease-in-out infinite;
+#bridal-party-preview .gg-bridal-orbit{
+  position:absolute;left:50%;top:50%;
+  width:min(78vw,760px);height:290px;
+  border:1px solid rgba(195,168,121,.17);border-radius:50%;
+  transform:translate(-50%,-50%);
+  opacity:.72;
 }
-#bridal-party-preview .gg-bridal-star{
-  position:absolute;width:4px;height:4px;border-radius:50%;
-  background:rgba(255,248,225,.9);box-shadow:0 0 9px 2px rgba(195,168,121,.55);
-  opacity:0;animation:ggBridalStar 5.5s ease-in-out infinite;
+#bridal-party-preview .gg-bridal-orbit::after{
+  content:"";position:absolute;left:50%;top:-4px;
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(195,168,121,.9);
+  box-shadow:0 0 12px 3px rgba(195,168,121,.3);
 }
-#bridal-party-preview .gg-bridal-star:nth-child(2){top:22%;left:13%;animation-delay:.2s}
-#bridal-party-preview .gg-bridal-star:nth-child(3){top:68%;left:23%;animation-delay:1.4s}
-#bridal-party-preview .gg-bridal-star:nth-child(4){top:30%;left:78%;animation-delay:2.2s}
-#bridal-party-preview .gg-bridal-star:nth-child(5){top:76%;left:88%;animation-delay:3.1s}
-#bridal-party-preview .gg-bridal-star:nth-child(6){top:48%;left:92%;animation-delay:.9s}
-#bridal-party-preview .gg-bridal-star:nth-child(7){top:15%;left:55%;animation-delay:2.8s}
-#bridal-party-preview .gg-bridal-star:nth-child(8){top:83%;left:52%;animation-delay:4s}
-#bridal-party-preview .gg-bridal-typed-char{display:inline}
+#bridal-party-preview .gg-bridal-orbit-one{
+  animation:ggBridalOrbit 34s linear infinite;
+}
+#bridal-party-preview .gg-bridal-orbit-two{
+  width:min(62vw,590px);height:340px;
+  border-color:rgba(167,131,139,.15);
+  animation:ggBridalOrbitReverse 46s linear infinite;
+}
+#bridal-party-preview .gg-bridal-orbit-two::after{
+  width:5px;height:5px;top:calc(100% - 2px);
+  background:rgba(167,131,139,.8);
+  box-shadow:0 0 11px 3px rgba(167,131,139,.25);
+}
+#bridal-party-preview .gg-bridal-orbit-glow{
+  position:absolute;left:50%;top:50%;width:210px;height:150px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(195,168,121,.10),rgba(195,168,121,.025) 48%,transparent 72%);
+}
 #bridal-party-preview .gg-bridal-cursor{
   display:inline-block;width:2px;height:.9em;margin-left:3px;
   vertical-align:-.08em;background:currentColor;
   animation:ggBridalCursor .85s steps(2,end) infinite;
 }
-#bridal-party-preview.gg-typing .gg-bridal-beam{animation-duration:7s}
-@keyframes ggBridalBeam{0%{transform:translateX(0) skewX(-18deg);opacity:0}15%{opacity:1}65%{opacity:.75}100%{transform:translateX(430%) skewX(-18deg);opacity:0}}
-@keyframes ggBridalStar{0%,100%{opacity:0;transform:translate3d(0,5px,0) scale(.55)}45%{opacity:.95;transform:translate3d(8px,-7px,0) scale(1.15)}70%{opacity:.35;transform:translate3d(14px,-12px,0) scale(.8)}}
+@keyframes ggBridalOrbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ggBridalOrbitReverse{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
 @keyframes ggBridalCursor{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){
- #bridal-party-preview .gg-bridal-beam,#bridal-party-preview .gg-bridal-star,#bridal-party-preview .gg-bridal-cursor{animation:none!important}
- #bridal-party-preview .gg-bridal-beam,#bridal-party-preview .gg-bridal-star{display:none}
+@media(max-width:600px){
+ #bridal-party-preview .gg-bridal-orbit{width:94vw;height:230px;opacity:.48}
+ #bridal-party-preview .gg-bridal-orbit-two{width:76vw;height:270px}
+ #bridal-party-preview .gg-bridal-orbit-glow{width:150px;height:120px}
 }
-</style>
+@media(prefers-reduced-motion:reduce){
+ #bridal-party-preview .gg-bridal-orbit{animation:none!important}
+ #bridal-party-preview .gg-bridal-cursor{animation:none!important}
+}</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -622,8 +637,7 @@ if(musicPlayer&&musicAudio&&musicPlay&&musicMute&&weddingPlaylist.length){
   var targets=[
     section.querySelector(".section-kicker"),
     section.querySelector(".section-title"),
-    section.querySelector(".section-intro"),
-    section.querySelector(".button")
+    section.querySelector(".section-intro")
   ].filter(Boolean);
   var originals=targets.map(function(el){return el.textContent;});
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -631,8 +645,9 @@ if(musicPlayer&&musicAudio&&musicPlay&&musicMute&&weddingPlaylist.length){
   var atmosphere=document.createElement("div");
   atmosphere.className="gg-bridal-atmosphere";
   atmosphere.setAttribute("aria-hidden","true");
-  var beam=document.createElement("span");beam.className="gg-bridal-beam";atmosphere.appendChild(beam);
-  for(var i=0;i<7;i++){var star=document.createElement("span");star.className="gg-bridal-star";atmosphere.appendChild(star);}
+  var glow=document.createElement("span");glow.className="gg-bridal-orbit-glow";atmosphere.appendChild(glow);
+  var orbitOne=document.createElement("span");orbitOne.className="gg-bridal-orbit gg-bridal-orbit-one";atmosphere.appendChild(orbitOne);
+  var orbitTwo=document.createElement("span");orbitTwo.className="gg-bridal-orbit gg-bridal-orbit-two";atmosphere.appendChild(orbitTwo);
   section.insertBefore(atmosphere,section.firstChild);
   function clearTimers(){timers.forEach(function(timer){clearTimeout(timer)});timers=[];}
   function restore(){

@@ -14,26 +14,40 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}
 .topbar{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 32px));height:54px;margin:0;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,253,248,.94);border:1px solid rgba(41,41,31,.08);border-radius:999px;box-shadow:0 8px 32px rgba(31,31,25,.09);backdrop-filter:blur(16px)}
 .brand{font:500 18px var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--mauve)}.back{font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
-.hero{background:var(--plum);color:var(--ivory);text-align:center;padding:142px 22px 78px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c39d;font-weight:600}.hero h1{font:400 clamp(45px,7vw,76px)/1.1 var(--serif);margin:16px 0 12px}.hero h1 span{font-style:italic;color:#d8c39d}.hero p:last-child{max-width:640px;margin:0 auto;color:#f0e9e2;font-size:15px}
-.content{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:66px 0 90px}.intro{text-align:center;max-width:720px;margin:0 auto 46px}.intro h2{font:400 clamp(30px,4vw,42px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}.intro p{color:var(--muted);margin:0}
+.hero{background:var(--plum);color:var(--ivory);text-align:center;padding:142px 22px 78px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c39d;font-weight:600}.hero h1{font:400 clamp(45px,7vw,76px)/1.1 var(--serif);margin:16px 0 12px}.hero h1 span{font-style:italic;color:#d8c39d}.hero p:last-child{max-width:680px;margin:0 auto;color:#f0e9e2;font-size:17px;line-height:1.8}
+.content{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:66px 0 90px}.intro{text-align:center;max-width:720px;margin:0 auto 46px}.intro h2{font:400 clamp(30px,4vw,42px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}.intro p{color:var(--muted);margin:0;font-size:17px;line-height:1.8}
 .party-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .person-card{background:var(--white);border:1px solid #e3ddcf;box-shadow:0 10px 30px rgba(41,41,31,.055);min-width:0}
 .portrait{position:relative;aspect-ratio:4/4.7;background:linear-gradient(145deg,#e8dfd2,#c9c1b0);overflow:hidden;display:grid;place-items:center}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.portrait-trigger{width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:inherit}.portrait-trigger:focus-visible{outline:3px solid var(--gold);outline-offset:-5px}
 .portrait-placeholder{font:400 clamp(52px,7vw,82px)/1 var(--serif);color:rgba(73,49,63,.62);letter-spacing:.04em}
-.card-body{padding:22px 22px 24px}.role{display:inline-block;color:var(--olive-dark);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.card-body{padding:22px 22px 24px}.role{display:inline-block;color:var(--olive-dark);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
 .person-name{font:400 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}
 .meta{display:grid;gap:7px;padding:13px 0;border-top:1px solid #e9e2d5;border-bottom:1px solid #e9e2d5}
-.meta p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.meta strong{color:var(--ink);font-weight:600}
+.meta p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}.meta strong{color:var(--ink);font-weight:600}
 .read-more{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:0;border:0;border-bottom:1px solid var(--gold);background:none;color:var(--plum);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding-bottom:5px}
-.story-detail{margin-top:16px;padding:16px 0 0;border-top:1px solid #e9e2d5;color:#565448;font-size:13px;line-height:1.85}
+.story-detail{margin-top:16px;padding:16px 0 0;border-top:1px solid #e9e2d5;color:#565448;font-size:17px;line-height:1.9}
 .story-detail p{margin:0 0 14px}.story-detail p:last-child{margin-bottom:0}
 .empty-note{max-width:720px;margin:36px auto 0;text-align:center;color:var(--muted);font:italic 17px var(--serif)}
 .back-home{text-align:center;margin-top:54px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--white);text-decoration:none;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:600;transition:background .2s,color .2s}.button:hover{background:var(--olive-dark);border-color:var(--olive-dark);color:white}
 .footer{background:var(--plum);color:var(--ivory);text-align:center;padding:62px 20px 54px}.footer strong{font:400 clamp(30px,5vw,44px) var(--serif)}.footer p{margin:9px 0 0;color:#d8c39d;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 @media(max-width:900px){.party-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card-body{padding:19px}}
-@media(max-width:600px){.topbar{top:10px;height:50px;padding:0 16px}.brand{font-size:16px}.back{font-size:9px}.hero{padding:112px 20px 58px}.content{width:calc(100% - 32px);padding:46px 0 68px}.intro{margin-bottom:32px}.party-grid{grid-template-columns:1fr;gap:18px}.person-card{display:grid;grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr)}.portrait{height:100%;min-height:220px;aspect-ratio:auto}.card-body{padding:17px 15px}.person-name{font-size:23px}.meta p{font-size:11px}.read-more{font-size:9px;margin-top:13px}.story-detail{font-size:12px}.footer{padding:50px 18px}}
+@media(max-width:600px){.topbar{top:10px;height:50px;padding:0 16px}.brand{font-size:16px}.back{font-size:9px}.hero{padding:112px 20px 58px}.content{width:calc(100% - 32px);padding:46px 0 68px}.intro{margin-bottom:32px}.party-grid{grid-template-columns:1fr;gap:18px}.person-card{display:grid;grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr)}.portrait{height:100%;min-height:220px;aspect-ratio:auto}.card-body{padding:17px 15px}.person-name{font-size:23px}.meta p{font-size:13px}.read-more{font-size:9px;margin-top:13px}.story-detail{font-size:16px}.footer{padding:50px 18px}}
 @media(max-width:390px){.person-card{grid-template-columns:105px minmax(0,1fr)}.portrait{min-height:210px}.card-body{padding:14px 12px}.person-name{font-size:21px}}
+
++.party-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(25,22,24,.76);backdrop-filter:blur(7px)}
++.party-modal.is-open{display:flex}
++.party-modal-panel{position:relative;width:min(920px,100%);max-height:min(88vh,900px);overflow:auto;background:var(--ivory);box-shadow:0 24px 90px rgba(0,0,0,.3);display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);overscroll-behavior:contain}
++.party-modal-photo{min-height:100%;background:var(--paper);position:sticky;top:0;align-self:start;height:min(88vh,900px)}
++.party-modal-photo img{width:100%;height:100%;object-fit:cover;display:block}
++.party-modal-copy{padding:54px clamp(24px,4vw,52px) 46px}
++.party-modal-close{position:sticky;top:14px;float:right;margin:-34px -30px 10px 12px;width:42px;height:42px;border:1px solid #d9d1c3;border-radius:50%;background:var(--white);color:var(--plum);font-size:25px;line-height:1;cursor:pointer;z-index:2}
++.party-modal-copy .role{font-size:11px}.party-modal-copy .person-name{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
++.party-modal-copy .meta{gap:11px;padding:17px 0}.party-modal-copy .meta p{font-size:16px;line-height:1.7}
++.party-modal-story{padding-top:22px;color:#565448;font-size:17px;line-height:1.95}.party-modal-story p{margin:0 0 18px}.party-modal-story p:last-child{margin-bottom:0}
++body.modal-open{overflow:hidden}
++@media(max-width:680px){.party-modal{padding:12px;align-items:center}.party-modal-panel{display:block;width:min(560px,100%);max-height:92vh}.party-modal-photo{position:relative;height:auto;min-height:0;aspect-ratio:16/10}.party-modal-photo img{position:absolute;inset:0}.party-modal-copy{padding:27px 23px 34px}.party-modal-close{position:absolute;top:12px;right:12px;float:none;margin:0;background:rgba(255,253,248,.95)}.party-modal-copy .person-name{font-size:32px}.party-modal-copy .meta p{font-size:15px}.party-modal-story{font-size:16px;line-height:1.85}}
++
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
@@ -44,7 +58,7 @@
   <div class="intro"><h2>Get to know our people</h2><p>Every friendship has a story. We'd love for you to meet the people sharing this special moment with us.</p></div>
   <section class="party-grid" id="partyGrid" aria-label="Our bridal party">
     <article class="person-card">
-      <div class="portrait"><img src="assets/images/bridal-party/ololade-alabi.jpg" alt="Ololade Alabi, bridesmaid" loading="lazy" decoding="async"></div>
+      <button class="portrait portrait-trigger" type="button" data-open-profile aria-label="Read Ololade Alabi’s bridal party profile"><img src="assets/images/bridal-party/ololade-alabi.jpg" alt="Ololade Alabi, bridesmaid" loading="lazy" decoding="async"></button>
       <div class="card-body">
         <span class="role">Bridesmaid</span>
         <h2 class="person-name">Ololade Alabi</h2>
@@ -68,18 +82,76 @@
   <div class="back-home"><a class="button" href="index.html">Back to GreatGrace’27</a></div>
 </main>
 <footer class="footer"><strong>John Great &amp; Ivie Grace</strong><p>#GreatGrace27 · 26 — 27 February 2027</p></footer>
+
++<div class="party-modal" id="partyModal" aria-hidden="true">
++  <div class="party-modal-panel" role="dialog" aria-modal="true" aria-labelledby="partyModalName" tabindex="-1">
++    <div class="party-modal-photo" id="partyModalPhoto"></div>
++    <div class="party-modal-copy">
++      <button class="party-modal-close" type="button" id="partyModalClose" aria-label="Close profile">×</button>
++      <div id="partyModalRole"></div>
++      <h2 class="person-name" id="partyModalName"></h2>
++      <div class="meta" id="partyModalMeta"></div>
++      <div class="party-modal-story" id="partyModalStory"></div>
++    </div>
++  </div>
++</div>
++
 <script>
 (function(){
   "use strict";
-  document.querySelectorAll("[data-read-more]").forEach(function(button){
-    button.addEventListener("click",function(){
-      var panel=document.getElementById(button.getAttribute("aria-controls"));
-      var expanded=button.getAttribute("aria-expanded")==="true";
-      button.setAttribute("aria-expanded",String(!expanded));
-      panel.hidden=expanded;
-      button.querySelector("span").textContent=expanded?"＋":"－";
-      button.firstChild.textContent=expanded?"Read her story ":"Close story ";
-    });
+  var modal=document.getElementById("partyModal");
+  var modalPanel=modal.querySelector(".party-modal-panel");
+  var modalClose=document.getElementById("partyModalClose");
+  var lastTrigger=null;
+  function openProfile(card,trigger){
+    if(!card)return;
+    lastTrigger=trigger||null;
+    var photo=card.querySelector(".portrait img");
+    var role=card.querySelector(".role");
+    var name=card.querySelector(".person-name");
+    var meta=card.querySelector(".meta");
+    var story=card.querySelector(".story-detail");
+    var photoTarget=document.getElementById("partyModalPhoto");
+    var roleTarget=document.getElementById("partyModalRole");
+    var metaTarget=document.getElementById("partyModalMeta");
+    var storyTarget=document.getElementById("partyModalStory");
+    [photoTarget,roleTarget,metaTarget,storyTarget].forEach(function(node){node.replaceChildren()});
+    if(photo)photoTarget.appendChild(photo.cloneNode(true));
+    if(role)roleTarget.appendChild(role.cloneNode(true));
+    document.getElementById("partyModalName").textContent=name?name.textContent:"";
+    if(meta)metaTarget.appendChild(meta.cloneNode(true));
+    if(story)Array.prototype.forEach.call(story.children,function(paragraph){storyTarget.appendChild(paragraph.cloneNode(true))});
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden","false");
+    document.body.classList.add("modal-open");
+    modalPanel.scrollTop=0;
+    modalClose.focus();
+  }
+  function closeProfile(){
+    if(!modal.classList.contains("is-open"))return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("modal-open");
+    if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus();
+  }
+  document.querySelectorAll(".person-card").forEach(function(card){
+    var imageButton=card.querySelector("[data-open-profile]");
+    var readButton=card.querySelector("[data-read-more]");
+    if(imageButton)imageButton.addEventListener("click",function(){openProfile(card,imageButton)});
+    if(readButton)readButton.addEventListener("click",function(){openProfile(card,readButton)});
+  });
+  modalClose.addEventListener("click",closeProfile);
+  modal.addEventListener("click",function(event){if(event.target===modal)closeProfile()});
+  document.addEventListener("keydown",function(event){
+    if(!modal.classList.contains("is-open"))return;
+    if(event.key==="Escape"){closeProfile();return}
+    if(event.key==="Tab"){
+      var focusable=modal.querySelectorAll("button,[href],input,[tabindex]:not([tabindex='-1'])");
+      if(!focusable.length)return;
+      var first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+    }
   });
 })();
 </script>

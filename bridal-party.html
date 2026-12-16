@@ -16,7 +16,7 @@
 .brand{font:500 18px var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--mauve)}.back{font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .hero{background:var(--plum);color:var(--ivory);text-align:center;padding:142px 22px 78px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c39d;font-weight:600}.hero h1{font:400 clamp(45px,7vw,76px)/1.1 var(--serif);margin:16px 0 12px}.hero h1 span{font-style:italic;color:#d8c39d}.hero p:last-child{max-width:680px;margin:0 auto;color:#f0e9e2;font-size:17px;line-height:1.8}
 .content{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:66px 0 90px}.intro{text-align:center;max-width:720px;margin:0 auto 46px}.intro h2{font:400 clamp(30px,4vw,42px)/1.2 var(--serif);color:var(--plum);margin:0 0 12px}.intro p{color:var(--muted);margin:0;font-size:17px;line-height:1.8}
-.party-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.party-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),760px));justify-content:center;gap:26px;align-items:stretch}\n@media(min-width:681px){.person-card{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:stretch}.person-card .portrait{height:100%;min-height:430px;aspect-ratio:auto}.person-card .card-body{padding:32px 30px;align-self:center}.person-card .person-name{font-size:clamp(28px,3vw,36px)}.person-card .meta p{font-size:16px}.person-card .story-detail{font-size:16px}}
 .person-card{background:var(--white);border:1px solid #e3ddcf;box-shadow:0 10px 30px rgba(41,41,31,.055);min-width:0}
 .portrait{position:relative;aspect-ratio:4/4.7;background:linear-gradient(145deg,#e8dfd2,#c9c1b0);overflow:hidden;display:grid;place-items:center}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.portrait-trigger{width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:inherit}.portrait-trigger:focus-visible{outline:3px solid var(--gold);outline-offset:-5px}
@@ -64,6 +64,16 @@ body.modal-open{overflow:hidden}
  .party-modal-story{font-size:15px;line-height:1.8}
 }
 @media(max-width:360px){.party-modal{padding:7px}.party-modal-copy{padding:22px 17px 28px}.party-modal-copy .person-name{font-size:28px}}
+
+
+/* Picture-only focus view */
+.photo-lightbox{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(28,22,27,.62);backdrop-filter:blur(15px) brightness(.62);-webkit-backdrop-filter:blur(15px) brightness(.62)}
+.photo-lightbox.is-open{display:flex}
+.photo-lightbox img{display:block;max-width:min(92vw,1400px);max-height:90vh;width:auto;height:auto;object-fit:contain;box-shadow:0 24px 90px rgba(0,0,0,.38);border:1px solid rgba(255,253,248,.5)}
+.photo-lightbox-close{position:absolute;top:22px;right:26px;width:46px;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(35,27,34,.58);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.photo-lightbox-close:hover{background:var(--white);color:var(--plum)}
+body.photo-open{overflow:hidden}
+@media(max-width:600px){.photo-lightbox{padding:5vh 4vw}.photo-lightbox img{max-width:94vw;max-height:88vh}.photo-lightbox-close{top:12px;right:12px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
@@ -113,6 +123,12 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 
+
+<div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+  <button class="photo-lightbox-close" type="button" id="photoLightboxClose" aria-label="Close photograph">×</button>
+  <img id="photoLightboxImage" alt="">
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -120,6 +136,29 @@ body.modal-open{overflow:hidden}
   var modalPanel=modal.querySelector(".party-modal-panel");
   var modalClose=document.getElementById("partyModalClose");
   var lastTrigger=null;
+  var lightbox=document.getElementById("photoLightbox");
+  var lightboxImage=document.getElementById("photoLightboxImage");
+  var lightboxClose=document.getElementById("photoLightboxClose");
+  var imageTrigger=null;
+  function openPhoto(card,trigger){
+    var source=card&&card.querySelector(".portrait img");
+    if(!source)return;
+    imageTrigger=trigger||null;
+    lightboxImage.src=source.currentSrc||source.src;
+    lightboxImage.alt=source.alt||"Bridal party portrait";
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden","false");
+    document.body.classList.add("photo-open");
+    lightboxClose.focus();
+  }
+  function closePhoto(){
+    if(!lightbox.classList.contains("is-open"))return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden","true");
+    document.body.classList.remove("photo-open");
+    lightboxImage.removeAttribute("src");
+    if(imageTrigger&&imageTrigger.isConnected)imageTrigger.focus();
+  }
   function openProfile(card,trigger){
     if(!card)return;
     lastTrigger=trigger||null;
@@ -154,12 +193,15 @@ body.modal-open{overflow:hidden}
   document.querySelectorAll(".person-card").forEach(function(card){
     var imageButton=card.querySelector("[data-open-profile]");
     var readButton=card.querySelector("[data-read-more]");
-    if(imageButton)imageButton.addEventListener("click",function(){openProfile(card,imageButton)});
+    if(imageButton)imageButton.addEventListener("click",function(){openPhoto(card,imageButton)});
     if(readButton)readButton.addEventListener("click",function(){openProfile(card,readButton)});
   });
   modalClose.addEventListener("click",closeProfile);
+  lightboxClose.addEventListener("click",closePhoto);
+  lightbox.addEventListener("click",function(event){if(event.target===lightbox)closePhoto()});
   modal.addEventListener("click",function(event){if(event.target===modal)closeProfile()});
   document.addEventListener("keydown",function(event){
+    if(lightbox.classList.contains("is-open")){if(event.key==="Escape")closePhoto();return;}
     if(!modal.classList.contains("is-open"))return;
     if(event.key==="Escape"){closeProfile();return}
     if(event.key==="Tab"){

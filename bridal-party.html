@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--olive:#92947d;--olive-dark:#747761;--ivory:#f5f1e8;--paper:#ebe5d8;--ink:#29291f;--muted:#6c6b5e;--gold:#c3a879;--mauve:#a7838b;--plum:#49313f;--white:#fffdf8;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}
 .topbar{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 32px));height:54px;margin:0;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,253,248,.94);border:1px solid rgba(41,41,31,.08);border-radius:999px;box-shadow:0 8px 32px rgba(31,31,25,.09);backdrop-filter:blur(16px)}
 .brand{font:500 18px var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--mauve)}.back{font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .hero{background:var(--plum);color:var(--ivory);text-align:center;padding:142px 22px 78px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c39d;font-weight:600}.hero h1{font:400 clamp(45px,7vw,76px)/1.1 var(--serif);margin:16px 0 12px}.hero h1 span{font-style:italic;color:#d8c39d}.hero p:last-child{max-width:680px;margin:0 auto;color:#f0e9e2;font-size:17px;line-height:1.8}
@@ -35,19 +35,36 @@
 @media(max-width:600px){.topbar{top:10px;height:50px;padding:0 16px}.brand{font-size:16px}.back{font-size:9px}.hero{padding:112px 20px 58px}.content{width:calc(100% - 32px);padding:46px 0 68px}.intro{margin-bottom:32px}.party-grid{grid-template-columns:1fr;gap:18px}.person-card{display:grid;grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr)}.portrait{height:100%;min-height:220px;aspect-ratio:auto}.card-body{padding:17px 15px}.person-name{font-size:23px}.meta p{font-size:13px}.read-more{font-size:9px;margin-top:13px}.story-detail{font-size:16px}.footer{padding:50px 18px}}
 @media(max-width:390px){.person-card{grid-template-columns:105px minmax(0,1fr)}.portrait{min-height:210px}.card-body{padding:14px 12px}.person-name{font-size:21px}}
 
-+.party-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(25,22,24,.76);backdrop-filter:blur(7px)}
-+.party-modal.is-open{display:flex}
-+.party-modal-panel{position:relative;width:min(920px,100%);max-height:min(88vh,900px);overflow:auto;background:var(--ivory);box-shadow:0 24px 90px rgba(0,0,0,.3);display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);overscroll-behavior:contain}
-+.party-modal-photo{min-height:100%;background:var(--paper);position:sticky;top:0;align-self:start;height:min(88vh,900px)}
-+.party-modal-photo img{width:100%;height:100%;object-fit:cover;display:block}
-+.party-modal-copy{padding:54px clamp(24px,4vw,52px) 46px}
-+.party-modal-close{position:sticky;top:14px;float:right;margin:-34px -30px 10px 12px;width:42px;height:42px;border:1px solid #d9d1c3;border-radius:50%;background:var(--white);color:var(--plum);font-size:25px;line-height:1;cursor:pointer;z-index:2}
-+.party-modal-copy .role{font-size:11px}.party-modal-copy .person-name{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
-+.party-modal-copy .meta{gap:11px;padding:17px 0}.party-modal-copy .meta p{font-size:16px;line-height:1.7}
-+.party-modal-story{padding-top:22px;color:#565448;font-size:17px;line-height:1.95}.party-modal-story p{margin:0 0 18px}.party-modal-story p:last-child{margin-bottom:0}
-+body.modal-open{overflow:hidden}
-+@media(max-width:680px){.party-modal{padding:12px;align-items:center}.party-modal-panel{display:block;width:min(560px,100%);max-height:92vh}.party-modal-photo{position:relative;height:auto;min-height:0;aspect-ratio:16/10}.party-modal-photo img{position:absolute;inset:0}.party-modal-copy{padding:27px 23px 34px}.party-modal-close{position:absolute;top:12px;right:12px;float:none;margin:0;background:rgba(255,253,248,.95)}.party-modal-copy .person-name{font-size:32px}.party-modal-copy .meta p{font-size:15px}.party-modal-story{font-size:16px;line-height:1.85}}
-+
+
+.party-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(245,241,232,.82);backdrop-filter:blur(6px) saturate(.78);-webkit-backdrop-filter:blur(6px) saturate(.78)}
+.party-modal.is-open{display:flex}
+.party-modal-panel{position:relative;width:min(900px,100%);max-height:84vh;overflow-y:auto;overscroll-behavior:contain;background:var(--white);border:1px solid rgba(195,168,121,.45);box-shadow:0 24px 80px rgba(41,41,31,.2);display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1.18fr)}
+.party-modal-photo{height:84vh;max-height:720px;position:sticky;top:0;align-self:start;background:var(--paper);overflow:hidden}
+.party-modal-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.party-modal-copy{min-width:0;padding:52px clamp(24px,4vw,48px) 42px}
+.party-modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid #ded7ca;border-radius:50%;background:rgba(255,253,248,.96);color:var(--plum);font-size:24px;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center}
+.party-modal-close:hover{background:var(--plum);color:var(--white)}
+.party-modal-copy .role{font-size:11px;letter-spacing:.18em}
+.party-modal-copy .person-name{font-size:clamp(30px,3.5vw,42px);line-height:1.15;margin:8px 44px 17px 0}
+.party-modal-copy .meta{gap:10px;padding:15px 0}
+.party-modal-copy .meta p{font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.party-modal-story{padding-top:20px;color:#565448;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.party-modal-story p{margin:0 0 16px}
+.party-modal-story p:last-child{margin-bottom:0}
+body.modal-open{overflow:hidden}
+@media(max-width:680px){
+ .party-modal{padding:12px;align-items:center}
+ .party-modal-panel{display:block;width:min(540px,100%);max-height:92dvh;max-height:92vh}
+ .party-modal-photo{position:relative;top:auto;width:100%;height:clamp(170px,30vh,245px);max-height:none}
+ .party-modal-photo img{position:absolute;inset:0}
+ .party-modal-copy{padding:25px 22px 32px}
+ .party-modal-close{top:10px;right:10px;width:36px;height:36px}
+ .party-modal-copy .person-name{font-size:31px;margin-right:38px}
+ .party-modal-copy .meta p{font-size:14px}
+ .party-modal-story{font-size:15px;line-height:1.8}
+}
+@media(max-width:360px){.party-modal{padding:7px}.party-modal-copy{padding:22px 17px 28px}.party-modal-copy .person-name{font-size:28px}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
@@ -83,19 +100,19 @@
 </main>
 <footer class="footer"><strong>John Great &amp; Ivie Grace</strong><p>#GreatGrace27 · 26 — 27 February 2027</p></footer>
 
-+<div class="party-modal" id="partyModal" aria-hidden="true">
-+  <div class="party-modal-panel" role="dialog" aria-modal="true" aria-labelledby="partyModalName" tabindex="-1">
-+    <div class="party-modal-photo" id="partyModalPhoto"></div>
-+    <div class="party-modal-copy">
-+      <button class="party-modal-close" type="button" id="partyModalClose" aria-label="Close profile">×</button>
-+      <div id="partyModalRole"></div>
-+      <h2 class="person-name" id="partyModalName"></h2>
-+      <div class="meta" id="partyModalMeta"></div>
-+      <div class="party-modal-story" id="partyModalStory"></div>
-+    </div>
-+  </div>
-+</div>
-+
+<div class="party-modal" id="partyModal" aria-hidden="true">
+  <div class="party-modal-panel" role="dialog" aria-modal="true" aria-labelledby="partyModalName" tabindex="-1">
+    <div class="party-modal-photo" id="partyModalPhoto"></div>
+    <div class="party-modal-copy">
+      <button class="party-modal-close" type="button" id="partyModalClose" aria-label="Close profile">×</button>
+      <div id="partyModalRole"></div>
+      <h2 class="person-name" id="partyModalName"></h2>
+      <div class="meta" id="partyModalMeta"></div>
+      <div class="party-modal-story" id="partyModalStory"></div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";

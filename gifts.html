@@ -47,7 +47,7 @@
 </main>
 <footer class="closing"><h2>John Great <span>&amp;</span> Ivie Grace</h2><p>#GreatGrace27 · 26 — 27 February 2027</p><a href="index.html#rsvp">Join us in celebrating</a></footer>
 <script>
-const API="https://script.google.com/macros/s/AKfycbyGNS6GlNx4Q_-NQxIO7WI9FwWVOHaM22pZ0VafW85xZ3U2I7TeKn1jgou0dTAyDfWuXQ/exec";
+const API="https://script.google.com/macros/s/AKfycbw2WTaR4HgBoTuyk5c1tM-gyaOkgUV2SYU-jD3mgEM2WcoKxP1CdfCc1TfY1YNpzCul/exec";
 let gifts=[],active="All",query="",paymentDetails=null;const $=id=>document.getElementById(id);
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderFilters(){const cats=["All",...new Set(gifts.map(g=>g.category))];$("filters").innerHTML=cats.map(c=>'<button class="filter '+(active===c?'active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderFilters();renderGifts()}))}

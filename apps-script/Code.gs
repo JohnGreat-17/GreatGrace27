@@ -63,6 +63,8 @@ function setupGiftRegistry() {
   const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
   const exists=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="giftCatalogueOnEdit");
   if(!exists) ScriptApp.newTrigger("giftCatalogueOnEdit").forSpreadsheet(ss).onEdit().create();
+  const contributionTrigger=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="giftContributionOnEdit");
+  if(!contributionTrigger) ScriptApp.newTrigger("giftContributionOnEdit").forSpreadsheet(ss).onEdit().create();
   return "Gift tabs are ready and automatic product-link lookup is enabled.";
 }
 
@@ -128,12 +130,25 @@ function setupGiftSummary_() {
   sheet.getRange("A2").setFormula('=FILTER(\'Gift Catalogue\'!A2:A,\'Gift Catalogue\'!A2:A<>"")');
   sheet.getRange("B2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IFERROR(VLOOKUP(A2:A,\'Gift Catalogue\'!A:B,2,FALSE),"")))');
   sheet.getRange("C2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IFERROR(VALUE(VLOOKUP(A2:A,\'Gift Catalogue\'!A:G,7,FALSE)),0)))');
-  sheet.getRange("D2").setFormula('=ARRAYFORMULA(IF(A2:A="","",COUNTIFS(\'Gift Contributions\'!B:B,A2:A)))');
+  sheet.getRange("D2").setFormula('=ARRAYFORMULA(IF(A2:A="","",COUNTIFS(\'Gift Contributions\'!B:B,A2:A,\'Gift Contributions\'!J:J,"Confirmed")))');
   sheet.getRange("E2").setFormula('=ARRAYFORMULA(IF(A2:A="","",SUMIFS(\'Gift Contributions\'!G:G,\'Gift Contributions\'!B:B,A2:A,\'Gift Contributions\'!J:J,"Confirmed")))');
   sheet.getRange("F2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IF(C2:C-E2:E<0,0,C2:C-E2:E)))');
   sheet.getRange("G2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IF(E2:E>=C2:C,"Fully funded",IF(E2:E>0,"In progress","Awaiting contributions"))))');
   sheet.setFrozenRows(1);
 }
+/** Stamp verification time when a contribution is manually marked Confirmed. */
+function giftContributionOnEdit(e) {
+  if(!e || !e.range) return;
+  const sheet=e.range.getSheet();
+  if(sheet.getName()!==CONTRIBUTIONS_SHEET || e.range.getRow()<2) return;
+  if(e.range.getColumn()!==10) return;
+  const row=e.range.getRow();
+  const status=String(sheet.getRange(row,10).getValue()||"").trim();
+  const verifiedCell=sheet.getRange(row,11);
+  if(status==="Confirmed" && !verifiedCell.getValue()) verifiedCell.setValue(new Date());
+  if(status!=="Confirmed" && verifiedCell.getValue()) verifiedCell.clearContent();
+}
+
 function saveGiftContribution_(data) {
   const lock=LockService.getScriptLock();
   try {

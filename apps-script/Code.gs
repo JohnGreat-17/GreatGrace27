@@ -2,14 +2,20 @@ const SPREADSHEET_ID = "12njZ1X54yNCLhOnVoRfVf13RhL3B2n9VO-9Z6SzPKPY";
 const SHEET_NAME = "RSVP Responses";
 const CATALOGUE_SHEET = "Gift Catalogue";
 const RECORDS_SHEET = "Gift Records";
+const CONTRIBUTIONS_SHEET = "Gift Contributions";
+const SETTINGS_SHEET = "Gift Settings";
+const SUMMARY_SHEET = "Gift Summary";
 const HEADERS = ["Timestamp","Guest Name","Email","Phone","Attendance","Events","Note","Guest Invitation Link"];
 const GIFT_HEADERS = ["Gift ID","Gift Name","Category","Description","Product URL","Image URL","Price","Currency","Published","Created At","Updated At"];
 const RECORD_HEADERS = ["Timestamp","Gift ID","Gift Name","Guest Name","Email","Phone","Message","Status"];
+const CONTRIBUTION_HEADERS = ["Timestamp","Gift ID","Gift Name","Guest Name","Email","Phone","Amount","Transaction Reference","Message","Status","Verified At"];
+const SETTINGS_HEADERS = ["Setting","Value"];
 const CATEGORIES = ["Family Goals","Home Setup","Projects","Honeymoon","Cash Gift"];
 
 function doGet(e) {
   const action = e && e.parameter ? e.parameter.action : "";
   if (action === "catalogue") return output({ok:true,gifts:listPublishedGifts_()});
+  if (action === "payment-details") return output({ok:true,payment:getPublicPaymentDetails_()});
   try {
     const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
     const sheet=ss.getSheetByName(SHEET_NAME);
@@ -23,6 +29,7 @@ function doGet(e) {
 function doPost(e) {
   const data=e&&e.parameter?e.parameter:{};
   if(data.mode==="gift-pledge") return saveGiftPledge_(data);
+  if(data.mode==="gift-contribution") return saveGiftContribution_(data);
   const lock=LockService.getScriptLock();
   try {
     if(data["bot-field"]) return output({ok:true,ignored:true});
@@ -49,6 +56,9 @@ function doPost(e) {
 function setupGiftRegistry() {
   getOrCreateSheet_(CATALOGUE_SHEET,GIFT_HEADERS);
   getOrCreateSheet_(RECORDS_SHEET,RECORD_HEADERS);
+  getOrCreateSheet_(CONTRIBUTIONS_SHEET,CONTRIBUTION_HEADERS);
+  setupGiftSettings_();
+  setupGiftSummary_();
   // Install one authorised edit trigger so product links can be enriched automatically.
   const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
   const exists=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="giftCatalogueOnEdit");
@@ -95,6 +105,60 @@ function saveGiftPledge_(data) {
     return output({ok:false,error:"We couldn't record this response. Please try again."});
   }
 }
+
+/** Public payment details are read from Gift Settings; no contribution totals are exposed. */
+function getPublicPaymentDetails_() {
+  const sheet=getOrCreateSheet_(SETTINGS_SHEET,SETTINGS_HEADERS);
+  const values=sheet.getLastRow()>1?sheet.getRange(2,1,sheet.getLastRow()-1,2).getDisplayValues():[];
+  const settings={};
+  values.forEach(r=>{const key=String(r[0]||"").trim();if(key)settings[key]=String(r[1]||"").trim();});
+  return {bankName:settings["Bank Name"]||"",accountName:settings["Account Name"]||"",accountNumber:settings["Account Number"]||"",instructions:settings["Transfer Instructions"]||""};
+}
+function setupGiftSettings_() {
+  const sheet=getOrCreateSheet_(SETTINGS_SHEET,SETTINGS_HEADERS);
+  if(sheet.getLastRow()<2) {
+    sheet.getRange(2,1,4,2).setValues([
+      ["Bank Name",""],["Account Name",""],["Account Number",""],["Transfer Instructions","Use the account details above and include your name in the transfer narration."]
+    ]);
+    sheet.autoResizeColumns(1,2);
+  }
+}
+function setupGiftSummary_() {
+  const sheet=getOrCreateSheet_(SUMMARY_SHEET,["Gift ID","Gift Name","Target Price","Contributor Count","Confirmed Amount","Remaining","Funding Status"]);
+  sheet.getRange("A2").setFormula('=FILTER(\'Gift Catalogue\'!A2:A,\'Gift Catalogue\'!A2:A<>"")');
+  sheet.getRange("B2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IFERROR(VLOOKUP(A2:A,\'Gift Catalogue\'!A:B,2,FALSE),"")))');
+  sheet.getRange("C2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IFERROR(VALUE(VLOOKUP(A2:A,\'Gift Catalogue\'!A:G,7,FALSE)),0)))');
+  sheet.getRange("D2").setFormula('=ARRAYFORMULA(IF(A2:A="","",COUNTIFS(\'Gift Contributions\'!B:B,A2:A)))');
+  sheet.getRange("E2").setFormula('=ARRAYFORMULA(IF(A2:A="","",SUMIFS(\'Gift Contributions\'!G:G,\'Gift Contributions\'!B:B,A2:A,\'Gift Contributions\'!J:J,"Confirmed")))');
+  sheet.getRange("F2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IF(C2:C-E2:E<0,0,C2:C-E2:E)))');
+  sheet.getRange("G2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IF(E2:E>=C2:C,"Fully funded",IF(E2:E>0,"In progress","Awaiting contributions"))))');
+  sheet.setFrozenRows(1);
+}
+function saveGiftContribution_(data) {
+  const lock=LockService.getScriptLock();
+  try {
+    if(data["bot-field"]) return output({ok:true,ignored:true});
+    const giftId=clean(data.giftId),name=clean(data.name),email=clean(data.email);
+    const amount=Number(String(data.amount||"").replace(/[, ]/g,""));
+    const reference=clean(data.reference);
+    if(!giftId||!name||!email||!Number.isFinite(amount)||amount<=0||!reference) return output({ok:false,error:"Please complete your name, email, contribution amount and transfer reference."});
+    const gift=listPublishedGifts_().find(g=>g.id===giftId);
+    if(!gift) return output({ok:false,error:"This gift is no longer available."});
+    const payment=getPublicPaymentDetails_();
+    if(!payment.bankName||!payment.accountName||!payment.accountNumber) return output({ok:false,error:"Bank details are not available yet. Please check back shortly."});
+    lock.waitLock(15000);
+    try {
+      const sheet=getOrCreateSheet_(CONTRIBUTIONS_SHEET,CONTRIBUTION_HEADERS);
+      sheet.appendRow([new Date(),gift.id,gift.name,name,email,clean(data.phone),amount,reference,clean(data.message),"Pending verification",""]);
+      SpreadsheetApp.flush();
+      return output({ok:true,message:"Your contribution details have been received and are awaiting verification."});
+    } finally {lock.releaseLock();}
+  } catch(error) {
+    console.error("Gift contribution failed:",error);
+    return output({ok:false,error:"We couldn't record your contribution details. Please try again."});
+  }
+}
+
 function getOrCreateSheet_(name,headers) {
   const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet=ss.getSheetByName(name);

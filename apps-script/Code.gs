@@ -53,19 +53,27 @@ function doPost(e) {
 }
 
 /** Run once from the Apps Script editor to create the two registry tabs. */
+
+/** Run once to prepare the gift registry, dashboard, dropdown and edit triggers. */
 function setupGiftRegistry() {
-  getOrCreateSheet_(CATALOGUE_SHEET,GIFT_HEADERS);
-  getOrCreateSheet_(RECORDS_SHEET,RECORD_HEADERS);
-  getOrCreateSheet_(CONTRIBUTIONS_SHEET,CONTRIBUTION_HEADERS);
+  getOrCreateSheet_(CATALOGUE_SHEET, GIFT_HEADERS);
+  getOrCreateSheet_(RECORDS_SHEET, RECORD_HEADERS);
+  getOrCreateSheet_(CONTRIBUTIONS_SHEET, CONTRIBUTION_HEADERS);
   setupGiftSettings_();
+  setupContributionStatusDropdown_();
   setupGiftSummary_();
-  // Install one authorised edit trigger so product links can be enriched automatically.
-  const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
-  const exists=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="giftCatalogueOnEdit");
-  if(!exists) ScriptApp.newTrigger("giftCatalogueOnEdit").forSpreadsheet(ss).onEdit().create();
-  const contributionTrigger=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="giftContributionOnEdit");
-  if(!contributionTrigger) ScriptApp.newTrigger("giftContributionOnEdit").forSpreadsheet(ss).onEdit().create();
-  return "Gift tabs are ready and automatic product-link lookup is enabled.";
+
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const handlers = ScriptApp.getProjectTriggers().map(t => t.getHandlerFunction());
+
+  if (!handlers.includes("giftCatalogueOnEdit")) {
+    ScriptApp.newTrigger("giftCatalogueOnEdit").forSpreadsheet(ss).onEdit().create();
+  }
+  if (!handlers.includes("giftContributionOnEdit")) {
+    ScriptApp.newTrigger("giftContributionOnEdit").forSpreadsheet(ss).onEdit().create();
+  }
+
+  return "Gift tabs, contribution dropdown, dashboard and automatic triggers are ready.";
 }
 
 /** Public guests can only receive rows whose Published value is TRUE. */
@@ -125,28 +133,236 @@ function setupGiftSettings_() {
     sheet.autoResizeColumns(1,2);
   }
 }
+
+/**
+ * Rebuilds the Gift Summary dashboard.
+ * Only Confirmed contributions count as raised funds.
+ * Re-running this function clears/rebuilds Gift Summary only.
+ */
 function setupGiftSummary_() {
-  const sheet=getOrCreateSheet_(SUMMARY_SHEET,["Gift ID","Gift Name","Target Price","Contributor Count","Confirmed Amount","Remaining","Funding Status"]);
-  sheet.getRange("A2").setFormula('=FILTER(\'Gift Catalogue\'!A2:A,\'Gift Catalogue\'!A2:A<>"")');
-  sheet.getRange("B2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IFERROR(VLOOKUP(A2:A,\'Gift Catalogue\'!A:B,2,FALSE),"")))');
-  sheet.getRange("C2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IFERROR(VALUE(VLOOKUP(A2:A,\'Gift Catalogue\'!A:G,7,FALSE)),0)))');
-  sheet.getRange("D2").setFormula('=ARRAYFORMULA(IF(A2:A="","",COUNTIFS(\'Gift Contributions\'!B:B,A2:A,\'Gift Contributions\'!J:J,"Confirmed")))');
-  sheet.getRange("E2").setFormula('=ARRAYFORMULA(IF(A2:A="","",SUMIFS(\'Gift Contributions\'!G:G,\'Gift Contributions\'!B:B,A2:A,\'Gift Contributions\'!J:J,"Confirmed")))');
-  sheet.getRange("F2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IF(C2:C-E2:E<0,0,C2:C-E2:E)))');
-  sheet.getRange("G2").setFormula('=ARRAYFORMULA(IF(A2:A="","",IF(E2:E>=C2:C,"Fully funded",IF(E2:E>0,"In progress","Awaiting contributions"))))');
-  sheet.setFrozenRows(1);
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName(SUMMARY_SHEET) || ss.insertSheet(SUMMARY_SHEET);
+
+  // Remove previous charts and dashboard content, without touching source records.
+  sheet.getCharts().forEach(chart => sheet.removeChart(chart));
+  sheet.clear();
+  sheet.setHiddenGridlines(true);
+  sheet.setFrozenRows(2);
+
+  // Header and KPI cards.
+  sheet.getRange("A1:H1").merge()
+    .setValue("GreatGrace’27 | Gift Contributions Dashboard")
+    .setFontSize(18).setFontWeight("bold")
+    .setBackground("#49313f").setFontColor("#ffffff");
+  sheet.getRange("A2:H2").merge()
+    .setValue("Live overview of contributions, verification and gift funding.")
+    .setFontSize(10).setBackground("#f5f1e8").setFontColor("#6c6b5e");
+
+  const labels = [
+    ["A4:B4", "CONFIRMED CONTRIBUTIONS"],
+    ["C4:D4", "PENDING VERIFICATION"],
+    ["E4:F4", "CONFIRMED CONTRIBUTION COUNT"],
+    ["G4:H4", "AWAITING VERIFICATION"]
+  ];
+  labels.forEach(([range, label]) => {
+    sheet.getRange(range).merge().setValue(label)
+      .setFontWeight("bold").setHorizontalAlignment("center")
+      .setVerticalAlignment("middle").setWrap(true)
+      .setBackground("#ebe5d8");
+  });
+
+  const metrics = [
+    ["A5:B6", '=SUMIF(\'Gift Contributions\'!J:J,"Confirmed",\'Gift Contributions\'!G:G)'],
+    ["C5:D6", '=SUMIF(\'Gift Contributions\'!J:J,"Pending verification",\'Gift Contributions\'!G:G)'],
+    ["E5:F6", '=COUNTIF(\'Gift Contributions\'!J:J,"Confirmed")'],
+    ["G5:H6", '=COUNTIF(\'Gift Contributions\'!J:J,"Pending verification")']
+  ];
+  metrics.forEach(([range, formula]) => {
+    sheet.getRange(range).merge().setFormula(formula)
+      .setFontSize(18).setFontWeight("bold")
+      .setHorizontalAlignment("center").setVerticalAlignment("middle")
+      .setBackground("#f5f1e8");
+  });
+  sheet.getRange("A5:D6").setNumberFormat('"₦"#,##0.00');
+  sheet.getRange("E5:H6").setNumberFormat("#,##0");
+
+  // Chart source: status totals.
+  sheet.getRange("J1:K3").setValues([
+    ["Verification Status", "Amount"],
+    ["Confirmed", 0],
+    ["Pending verification", 0]
+  ]);
+  sheet.getRange("K2").setFormula(
+    '=SUMIF(\'Gift Contributions\'!J:J,"Confirmed",\'Gift Contributions\'!G:G)'
+  );
+  sheet.getRange("K3").setFormula(
+    '=SUMIF(\'Gift Contributions\'!J:J,"Pending verification",\'Gift Contributions\'!G:G)'
+  );
+
+  // Chart source: confirmed contributions by category.
+  sheet.getRange("J6:K11").setValues([
+    ["Category", "Confirmed Amount"],
+    ["Family Goals", 0],
+    ["Home Setup", 0],
+    ["Projects", 0],
+    ["Honeymoon", 0],
+    ["Cash Gift", 0]
+  ]);
+  for (let row = 7; row <= 11; row++) {
+    sheet.getRange(row, 11).setFormula(
+      '=SUMIFS(\'Gift Contributions\'!G:G,\'Gift Contributions\'!C:C,J' +
+      row + ',\'Gift Contributions\'!J:J,"Confirmed")'
+    );
+  }
+
+  // Chart source: rolling 12-month confirmed contribution trend.
+  sheet.getRange("J14:K14").setValues([["Month", "Confirmed Amount"]]);
+  const today = new Date();
+  const monthRows = [];
+  for (let offset = 11; offset >= 0; offset--) {
+    monthRows.push([new Date(today.getFullYear(), today.getMonth() - offset, 1), 0]);
+  }
+  sheet.getRange(15, 10, monthRows.length, 2).setValues(monthRows);
+  sheet.getRange("J15:J26").setNumberFormat("mmm yyyy");
+  for (let row = 15; row <= 26; row++) {
+    sheet.getRange(row, 11).setFormula(
+      '=SUMIFS(\'Gift Contributions\'!G:G,\'Gift Contributions\'!J:J,"Confirmed",' +
+      '\'Gift Contributions\'!A:A,">="&J' + row +
+      ',\'Gift Contributions\'!A:A,"<"&EDATE(J' + row + ',1))'
+    );
+  }
+
+  // Chart source: confirmed amount by gift ID and gift name.
+  sheet.getRange("M1").setFormula(
+    '=IFERROR(QUERY(\'Gift Contributions\'!B:J,' +
+    '"select B,C,sum(G) where B is not null and J = \'Confirmed\' ' +
+    'group by B,C label B \'Gift ID\', C \'Gift\', sum(G) \'Confirmed Amount\'",1),' +
+    '{"Gift ID","Gift","Confirmed Amount"})'
+  );
+
+  // Individual gift funding breakdown.
+  sheet.getRange("A43:G43").merge()
+    .setValue("GIFT FUNDING BREAKDOWN")
+    .setFontWeight("bold").setFontSize(13)
+    .setBackground("#49313f").setFontColor("#ffffff");
+  sheet.getRange("A44:G44").setValues([[
+    "Gift ID", "Gift Name", "Target Price", "Contributor Count",
+    "Confirmed Amount", "Remaining", "Funding Status"
+  ]]).setFontWeight("bold").setBackground("#ebe5d8").setWrap(true);
+
+  sheet.getRange("A45").setFormula(
+    '=IFERROR(FILTER(\'Gift Catalogue\'!A2:A,\'Gift Catalogue\'!A2:A<>""),"")'
+  );
+  sheet.getRange("B45").setFormula(
+    '=ARRAYFORMULA(IF(A45:A="","",IFERROR(VLOOKUP(A45:A,\'Gift Catalogue\'!A:B,2,FALSE),"")))'
+  );
+  sheet.getRange("C45").setFormula(
+    '=ARRAYFORMULA(IF(A45:A="","",IFERROR(VALUE(VLOOKUP(A45:A,\'Gift Catalogue\'!A:G,7,FALSE)),0)))'
+  );
+  sheet.getRange("D45").setFormula(
+    '=ARRAYFORMULA(IF(A45:A="","",COUNTIFS(\'Gift Contributions\'!B:B,A45:A,\'Gift Contributions\'!J:J,"Confirmed")))'
+  );
+  sheet.getRange("E45").setFormula(
+    '=ARRAYFORMULA(IF(A45:A="","",SUMIFS(\'Gift Contributions\'!G:G,\'Gift Contributions\'!B:B,A45:A,\'Gift Contributions\'!J:J,"Confirmed")))'
+  );
+  sheet.getRange("F45").setFormula(
+    '=ARRAYFORMULA(IF(A45:A="","",IF(C45:C-E45:E<0,0,C45:C-E45:E)))'
+  );
+  sheet.getRange("G45").setFormula(
+    '=ARRAYFORMULA(IF(A45:A="","",IF(E45:E>=C45:C,"Fully funded",IF(E45:E>0,"In progress","Awaiting contributions"))))'
+  );
+
+  // Four native Google Sheets charts.
+  const charts = [
+    sheet.newChart().asPieChart()
+      .addRange(sheet.getRange("J1:K3"))
+      .setPosition(8, 1, 0, 0)
+      .setOption("title", "Confirmed vs Pending Contributions")
+      .setOption("pieHole", 0.45)
+      .setOption("height", 300).setOption("width", 600).build(),
+
+    sheet.newChart().asColumnChart()
+      .addRange(sheet.getRange("J6:K11"))
+      .setPosition(8, 8, 0, 0)
+      .setOption("title", "Confirmed Contributions by Category")
+      .setOption("legend", {position: "none"})
+      .setOption("height", 300).setOption("width", 600).build(),
+
+    sheet.newChart().asLineChart()
+      .addRange(sheet.getRange("J14:K26"))
+      .setPosition(25, 1, 0, 0)
+      .setOption("title", "Monthly Confirmed Contributions")
+      .setOption("legend", {position: "none"})
+      .setOption("height", 300).setOption("width", 600).build(),
+
+    sheet.newChart().asBarChart()
+      .addRange(sheet.getRange("M1:O100"))
+      .setPosition(25, 8, 0, 0)
+      .setOption("title", "Confirmed Contributions by Gift")
+      .setOption("legend", {position: "none"})
+      .setOption("height", 300).setOption("width", 600).build()
+  ];
+  charts.forEach(chart => sheet.insertChart(chart));
+
+  // Formatting and layout.
+  sheet.setColumnWidths(1, 8, 145);
+  sheet.setColumnWidths(10, 6, 135);
+  sheet.setRowHeight(1, 40);
+  sheet.setRowHeight(2, 28);
+  sheet.setRowHeight(4, 36);
+  sheet.setRowHeights(5, 2, 30);
+  sheet.getRange("A1:H45").setVerticalAlignment("middle");
+  sheet.getRange("A4:H6").setHorizontalAlignment("center");
+  sheet.getRange("A44:G44").setWrap(true);
+  sheet.getRange("C45:F").setNumberFormat('"₦"#,##0.00');
+
+  // Helper data is kept out of the visible dashboard.
+  sheet.hideColumns(10, 6);
+  SpreadsheetApp.flush();
 }
+
 /** Stamp verification time when a contribution is manually marked Confirmed. */
+
+/**
+ * Applies a controlled dropdown to every available contribution Status cell.
+ * New contribution rows inherit the validation because the full column is covered.
+ */
+function setupContributionStatusDropdown_() {
+  const sheet = getOrCreateSheet_(CONTRIBUTIONS_SHEET, CONTRIBUTION_HEADERS);
+  const firstDataRow = 2;
+  const statusColumn = 10;
+  const rows = sheet.getMaxRows() - firstDataRow + 1;
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["Pending verification", "Confirmed"], true)
+    .setAllowInvalid(false)
+    .setHelpText("Confirm only after verifying that the bank transfer has arrived.")
+    .build();
+  sheet.getRange(firstDataRow, statusColumn, rows, 1).setDataValidation(rule);
+  sheet.getRange(1, statusColumn).setNote(
+    "Select Pending verification or Confirmed. Confirm only after checking the bank receipt."
+  );
+}
+
+
 function giftContributionOnEdit(e) {
-  if(!e || !e.range) return;
-  const sheet=e.range.getSheet();
-  if(sheet.getName()!==CONTRIBUTIONS_SHEET || e.range.getRow()<2) return;
-  if(e.range.getColumn()!==10) return;
-  const row=e.range.getRow();
-  const status=String(sheet.getRange(row,10).getValue()||"").trim();
-  const verifiedCell=sheet.getRange(row,11);
-  if(status==="Confirmed" && !verifiedCell.getValue()) verifiedCell.setValue(new Date());
-  if(status!=="Confirmed" && verifiedCell.getValue()) verifiedCell.clearContent();
+  if (!e || !e.range) return;
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== CONTRIBUTIONS_SHEET) return;
+  const firstColumn = e.range.getColumn();
+  const lastColumn = e.range.getLastColumn();
+  if (firstColumn > 10 || lastColumn < 10) return;
+
+  const firstRow = Math.max(2, e.range.getRow());
+  const lastRow = e.range.getLastRow();
+  for (let row = firstRow; row <= lastRow; row++) {
+    const status = String(sheet.getRange(row, 10).getValue() || "").trim();
+    const verifiedCell = sheet.getRange(row, 11);
+    if (status === "Confirmed" && !verifiedCell.getValue()) {
+      verifiedCell.setValue(new Date());
+    } else if (status !== "Confirmed" && verifiedCell.getValue()) {
+      verifiedCell.clearContent();
+    }
+  }
 }
 
 function saveGiftContribution_(data) {

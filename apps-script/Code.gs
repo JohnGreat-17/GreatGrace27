@@ -58,9 +58,20 @@ function setupGiftRegistry() {
 
 /** Public guests can only receive rows whose Published value is TRUE. */
 function listPublishedGifts_() {
+  const cache=CacheService.getScriptCache();
+  const cacheKey="published-gift-catalogue-v1";
+  const cached=cache.get(cacheKey);
+  if(cached) {
+    try { return JSON.parse(cached); } catch(error) { cache.remove(cacheKey); }
+  }
   const sheet=getOrCreateSheet_(CATALOGUE_SHEET,GIFT_HEADERS);
-  const rows=sheet.getDataRange().getValues();
-  return rows.slice(1).filter(r=>r[0] && (r[8]===true || String(r[8]).toLowerCase()==="true")).map(rowToGift_);
+  const lastRow=sheet.getLastRow();
+  if(lastRow<2) return [];
+  // Read only the nine public catalogue columns, not internal timestamps.
+  const rows=sheet.getRange(2,1,lastRow-1,9).getValues();
+  const gifts=rows.filter(r=>r[0] && (r[8]===true || String(r[8]).toLowerCase()==="true")).map(rowToGift_);
+  try { cache.put(cacheKey,JSON.stringify(gifts),60); } catch(error) { console.warn("Catalogue cache skipped:",error); }
+  return gifts;
 }
 function rowToGift_(r) {
   return {id:String(r[0]),name:String(r[1]||""),category:String(r[2]||""),description:String(r[3]||""),url:safeUrl_(r[4]),imageUrl:safeUrl_(r[5]),price:String(r[6]||""),currency:String(r[7]||"NGN")};
@@ -134,7 +145,10 @@ function output(data) {
 function giftCatalogueOnEdit(e) {
   if(!e || !e.range) return;
   const sheet=e.range.getSheet();
-  if(sheet.getName()!==CATALOGUE_SHEET || e.range.getRow()<2) return;
+  if(sheet.getName()!==CATALOGUE_SHEET) return;
+  // Keep the short-lived public cache in sync with edits, including Published toggles.
+  CacheService.getScriptCache().remove("published-gift-catalogue-v1");
+  if(e.range.getRow()<2) return;
   const firstCol=e.range.getColumn(),lastCol=e.range.getLastColumn();
   if(firstCol>5 || lastCol<5) return;
   enrichGiftRow_(sheet,e.range.getRow());

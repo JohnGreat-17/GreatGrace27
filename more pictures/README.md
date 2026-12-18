@@ -1,3 +1,5 @@
-# More Pictures
+# GreatGrace'27 Photo Collection
 
-Add additional wedding photos to this folder.
+This folder now contains the final 15 photographs selected for the wedding website gallery.
+
+See [REVIEW-NOTES.md](REVIEW-NOTES.md) for the selection rationale and full list.

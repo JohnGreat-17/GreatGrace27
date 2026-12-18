@@ -91,12 +91,24 @@ var PHOTOS=[
  {src:"more%20pictures/Stay%20With%20Me%20Forever%201.jpg",alt:"A memory from the earlier days",year:null,collection:"moments"},
  {src:"more%20pictures/Stay%20With%20Me%20Forever%2020.jpg",alt:"Side by side, always",year:null,collection:"moments"},
  {src:"more%20pictures/Stay%20With%20Me%20Forever%208.jpg",alt:"A full-length memory from our journey",year:null,collection:"moments"}
+,
+ {src:"proposal%20pictures/039f09bd-eb6a-4aed-a794-e3a1233460ff.png",alt:"The proposal setting, prepared with flowers and a beautiful question",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/0f992057-1eff-4112-a041-4300bcf5d0b5.png",alt:"A joyful moment together after the proposal",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/159cde3c-f93e-4abe-b74a-117394b9d708.png",alt:"A warm embrace after saying yes",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/1ee82cd5-a312-4f86-b78e-e73e02692d2b.png",alt:"The illuminated Will You Marry Me sign",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/2aa3ccf3-d432-4890-8f55-dd6f831eb617.png",alt:"John on one knee beneath the proposal backdrop",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/2d9e51a0-951f-4c20-90f1-c5d7253be8f5.png",alt:"A close moment together with the engagement bouquet",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/3ed11ee5-fa62-4d89-86b1-60dbf877e436.png",alt:"A joyful portrait showing the engagement ring",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/3fe10808-6287-4c29-930a-b747e1c33bf5.png",alt:"John holding the red rose bouquet",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/030498c3-aa79-46d8-9528-74b405bff82c.png",alt:"A family moment beneath the proposal decorations",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/14384255-ce77-4b0b-9ded-b34c07196404.png",alt:"A group photograph celebrating the engagement",year:null,collection:"proposal"},
+ {src:"proposal%20pictures/1511450d-8f2b-461a-ba01-286634ea5e99.png",alt:"A family photograph with the engagement bouquet",year:null,collection:"proposal"}
 ];
-var filters=[{id:"all",label:"All photos"},{id:"2024",label:"2024"},{id:"2025",label:"2025"},{id:"2026",label:"2026"},{id:"prewedding",label:"Pre-wedding"},{id:"court",label:"Court wedding"},{id:"moments",label:"Our moments"}];
+var filters=[{id:"all",label:"All photos"},{id:"2024",label:"2024"},{id:"2025",label:"2025"},{id:"2026",label:"2026"},{id:"prewedding",label:"Pre-wedding"},{id:"court",label:"Court wedding"},{id:"proposal",label:"Proposal"},{id:"moments",label:"Our moments"}];
 var active="all",visible=[],current=0;
 var grid=document.getElementById("galleryGrid"),filterWrap=document.getElementById("galleryFilters"),empty=document.getElementById("emptyState");
 var lightbox=document.getElementById("lightbox"),lightboxImage=document.getElementById("lightboxImage"),lightboxCaption=document.getElementById("lightboxCaption");
-function matches(photo){if(active==="all")return true;if(active==="2024"||active==="2025"||active==="2026")return String(photo.year)===active;if(active==="prewedding")return photo.collection==="prewedding";if(active==="court")return photo.collection==="court";return photo.collection==="moments"}
+function matches(photo){if(active==="all")return true;if(active==="2024"||active==="2025"||active==="2026")return String(photo.year)===active;if(active==="prewedding")return photo.collection==="prewedding";if(active==="court")return photo.collection==="court";if(active==="proposal")return photo.collection==="proposal";return photo.collection==="moments"}
 function renderFilters(){
  var available=filters.filter(function(f){
   if(f.id==="all")return true;

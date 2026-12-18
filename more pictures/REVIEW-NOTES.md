@@ -1,56 +1,61 @@
-# GreatGrace'27 Photo Review — First Pass
+# GreatGrace'27 Photo Review — Completed First Pass
 
-**Review status:** 72 of 156 photographs visually reviewed.  
+**Review status:** All 156 photographs visually reviewed.  
 **Branch:** main  
 **Purpose:** Curate a varied, high-quality wedding website gallery.  
-**Important:** This is a provisional review. No photographs have been deleted or rejected permanently.
+**Decision status:** Provisional shortlist only. No original photographs have been deleted.
 
-## Provisional shortlist — worth keeping for final comparison
+## Shortlist folder
+
+The `shortlist/` folder contains 46 copied candidates selected for a closer final comparison. The originals remain untouched in the parent `more pictures/` folder.
+
+## Additional candidates from the final 84 photographs
 
 | File | First-pass reason |
 |---|---|
-| `-5834493577768584399_121.jpg` | Natural couple selfie; both faces clear and smiling. |
-| `-5834493577768584411_121.jpg` | Strong close-up couple portrait with both looking at camera. |
-| `-5906947073301923688_121.jpg` | Wider group photograph that adds a family/friends moment. |
-| `SWMF 108.jpg` | Warm, affectionate couple close-up. |
-| `SWMF 110.jpg` | Full-length couple photograph; event backdrop adds context. |
-| `SWMF 111.jpg` | Another full-length event photograph; compare with 110 before choosing one. |
-| `SWMF 128.jpg` | Relaxed couple selfie; good candid moment. |
-| `SWMF 137.jpg` | Full-length couple photograph with coordinated styling. |
-| `SWMF 138.jpg` | Strong full-length couple pose; compare with 137 for the best frame. |
-| `SWMF 139.jpg` | Closer couple portrait from the same outfit/location. |
-| `SWMF 141.jpg` | Warm casual couple selfie with a different look. |
-| `SWMF 144.jpg` | Affectionate close-up couple portrait. |
-| `SWMF 147.jpg` | Full-length photograph in white traditional styling; useful visual variety. |
-| `SWMF 148.jpg` | Clear casual couple selfie. |
-| `SWMF 153.jpg` | Candid couple photograph with a fun, relaxed feel. |
-| `SWMF 170.jpg` | Joyful couple photograph; compare with adjacent frames. |
-| `SWMF 175.jpg` | Strong, clear couple portrait in coordinated event outfits. |
-| `SWMF 176.jpg` | Similar to 175; keep the stronger expression/composition after comparison. |
-| `SWMF 177.jpg` | Close-up candid couple portrait with expressive smiles. |
-| `SWMF 179.jpg` | Close-up couple portrait; compare with 177–180. |
-| `SWMF 180.jpg` | Couple portrait with both clearly visible; compare with 175–179. |
-
-## Review observations so far
-
-- Several sequences contain near-identical frames. The final gallery should use only the strongest frame from each sequence.
-- Some restaurant/meal photographs and solo selfies may be meaningful memories but are lower priority for the main wedding gallery.
-- Night/event photographs need closer comparison because some are noticeably darker and noisier.
-- Group photographs can add context, but the final selection should remain focused on the couple.
-- A good gallery should balance close-ups, full-length portraits, candid moments, traditional looks and group memories.
+| `SWMF 182.jpg` | Warm, close couple portrait; both faces visible and expressive. |
+| `SWMF 183.jpg` | Joyful full-length-ish event portrait; lively expression. |
+| `SWMF 185.jpg` | Stronger composed frame from the blue-outfit event sequence; both smiling. |
+| `SWMF 188.jpg` | Bright outdoor couple selfie with clear faces. |
+| `SWMF 194.jpg` | Beach memory with a clear setting and full-length composition. |
+| `SWMF 195.jpg` | Best balanced pose from the beach sequence; good landscape context. |
+| `SWMF 198.jpg` | Attractive traditional-look couple portrait with coordinated styling. |
+| `SWMF 200.jpg` | Strong full-length traditional-look frame; both faces clear and smiling. |
+| `SWMF 209.jpg` | Natural, affectionate full-length candid; strong composition and expression. |
+| `SWMF 41.jpg` | Clear couple portrait in white outfits; useful visual variety. |
+| `SWMF 46.jpg` | Strong smiling frame from the white-outfit sequence. |
+| `SWMF 50.jpg` | Full-length couple photo in coordinated patterned outfits. |
+| `SWMF 52.jpg` | Lively frame from the same outfit/location sequence. |
+| `SWMF 53.jpg` | Close candid with joyful expressions; useful contrast to posed portraits. |
+| `SWMF 62.jpg` | Clear close selfie with both faces visible. |
+| `SWMF 67.jpg` | Playful candid selfie from the grey-outfit sequence. |
+| `SWMF 71.jpg` | Good event selfie with both of you smiling. |
+| `SWMF 72.jpg` | Closer portrait from the same event; good facial expressions. |
+| `SWMF 90.jpg` | Warm couple selfie with a different outfit and setting. |
+| `SWMF 93.jpg` | Cheerful casual portrait with a distinct colour contrast. |
+| `SWMF 96.jpg` | Playful close selfie with clear faces. |
+| `Stay With Me Forever 1.jpg` | Older memory with a clean, close couple composition. |
+| `Stay With Me Forever 20.jpg` | Distinct back-to-back pose in white outfits; adds variety. |
+| `Stay With Me Forever 3.jpg` | Strong smiling close-up from the orange-outfit sequence. |
+| `Stay With Me Forever 8.jpg` | Full-length couple pose from the same sequence. |
 
 ## Exact duplicate files detected
 
-These pairs have identical Git blob contents:
+These pairs have identical Git blob contents, so they are exact file duplicates:
 
 - `SWMF 25.jpg` and `SWMF 38.jpg`
 - `SWMF 57.jpg` and `SWMF 58.jpg`
 
-Keep both in the archive until the final cleanup is approved.
+Keep the originals until final approval. If cleanup is approved, retain one copy of each pair.
 
-## Next review steps
+## Other observations
 
-1. Continue visual review of the remaining 84 photographs.
-2. Compare similar frames and identify the best version of each moment.
-3. Build a final approved list and a separate archive/rejection list.
-4. Only remove files after approval; do not delete originals during the review.
+- Several sequences are near-identical rather than exact duplicates. Examples include the beach sequence (`SWMF 194–196.jpg`), the green traditional outfit sequence (`SWMF 198–200.jpg`), the white outfit sequence (`SWMF 41–46.jpg`), and the patterned outfit sequence (`SWMF 47–55.jpg`). Choose only the strongest frame or two from each sequence.
+- The restaurant meal photo and solo portraits are lower priority for the main couple gallery, though some may be useful for a personal story or timeline section.
+- A few older photographs are meaningful for the story but have lower resolution, older phone-camera rendering, or visible framing limitations. Consider them for a chronological story section rather than the main hero gallery.
+- The beach images have visible camera/date watermarking and bright exposure; they are memorable but may not match the polish of the strongest portraits.
+- Prioritize a balanced gallery: close portraits, full-length looks, candid moments, traditional outfits, outdoor memories, and a small number of group/family photographs.
+
+## Recommended next step
+
+Review the 46 candidates in `shortlist/` side by side, narrow them to the final gallery set, and only then approve any removals from the archive. The shortlist is not yet the final website gallery, and nothing has been deleted.
